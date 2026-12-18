@@ -1,3 +1,1863 @@
-SUPABASE_URL=https://mgpubxyvxlklajgclvjd.supabase.co
-SUPABASE_PUBLISHABLE_KEY=sb_publishable_lDFAW3DvkIAxDk0FLDBWOg_CIxmPU34
-SUPABASE_JWKS_URL=https://mgpubxyvxlklajgclvjd.supabase.co/auth/v1/.well-known/jwks.json
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dies Machining & Sub-Assy Process Flow Tracker — PT Adyawinsa Stamping Industries</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased selection:bg-blue-600 selection:text-white">
+    <!-- Toast Notifikasi -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+    <!-- Header Aplikasi -->
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-xs">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand & Logo DM Tetap (Tanpa Tombol Ganti Logo) -->
+            <div class="flex items-center gap-3.5">
+                <div class="bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-2xs flex items-center justify-center h-12 min-w-[205px] sm:min-w-[240px]">
+                    <div id="brand-logo-svg" class="flex items-center select-none">
+                        <svg viewBox="0 0 390 98" class="h-9 sm:h-10 w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DM Die Makers Manufacturing Adyawinsa Stamping Industries">
+                            <defs>
+                                <linearGradient id="dmBlue3d" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#bfdbfe" />
+                                    <stop offset="45%" stop-color="#3b82f6" />
+                                    <stop offset="100%" stop-color="#1e3a8a" />
+                                </linearGradient>
+                                <linearGradient id="dmBevel" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#60a5fa" />
+                                    <stop offset="100%" stop-color="#1d4ed8" />
+                                </linearGradient>
+                            </defs>
+                            <text x="10" y="64" font-family="Impact, 'Arial Black', sans-serif" font-style="italic" font-weight="900" font-size="64" fill="#172554" transform="translate(3,3)">D</text>
+                            <text x="10" y="64" font-family="Impact, 'Arial Black', sans-serif" font-style="italic" font-weight="900" font-size="64" fill="url(#dmBlue3d)" stroke="#1e40af" stroke-width="1.2">D</text>
+                            <text x="46" y="89" font-family="Impact, 'Arial Black', sans-serif" font-style="italic" font-weight="900" font-size="64" fill="#172554" transform="translate(3,3)">M</text>
+                            <text x="46" y="89" font-family="Impact, 'Arial Black', sans-serif" font-style="italic" font-weight="900" font-size="64" fill="url(#dmBevel)" stroke="#1d4ed8" stroke-width="1.2">M</text>
+                            <path d="M23 20 L25 25 L30 27 L25 29 L23 34 L21 29 L16 27 L21 25 Z" fill="#ffffff" />
+                            <path d="M85 57 L87 61 L91 63 L87 65 L85 69 L83 65 L79 63 L83 61 Z" fill="#ffffff" />
+                            <text x="108" y="42" font-family="Impact, 'Arial Black', sans-serif" font-style="italic" font-weight="900" font-size="31" letter-spacing="2" fill="#cbd5e1" transform="translate(2,2)">DIE</text>
+                            <text x="108" y="42" font-family="Impact, 'Arial Black', sans-serif" font-style="italic" font-weight="900" font-size="31" letter-spacing="2" fill="#0f172a">DIE</text>
+                            <rect x="218" y="4" width="160" height="37" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+                            <ellipse cx="298" cy="23" rx="67" ry="11.5" fill="none" stroke="#1d4ed8" stroke-width="1.8" />
+                            <text x="298" y="21" text-anchor="middle" font-family="Arial, sans-serif" font-style="italic" font-weight="900" font-size="15.5" letter-spacing="2" fill="#0284c7">ADW</text>
+                            <text x="298" y="32.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="6.6" fill="#1e3a8a">PT ADYAWINSA STAMPING INDUSTRIES</text>
+                            <text x="166" y="65" font-family="Impact, 'Arial Black', sans-serif" font-style="italic" font-weight="900" font-size="25.5" letter-spacing="2.5" fill="#94a3b8" transform="translate(2,2)">MAKERS</text>
+                            <text x="166" y="65" font-family="Impact, 'Arial Black', sans-serif" font-style="italic" font-weight="900" font-size="25.5" letter-spacing="2.5" fill="#0f172a">MAKERS</text>
+                            <text x="170" y="78" font-family="Arial, sans-serif" font-style="italic" font-weight="800" font-size="9.5" letter-spacing="4.3" fill="#1e293b">MANUFACTURING</text>
+                            <text x="178" y="93.5" font-family="Arial, sans-serif" font-weight="900" font-size="10.8" letter-spacing="0.4" fill="#0284c7">ADYAWINSA STAMPING INDUSTRIES</text>
+                        </svg>
+                    </div>
+                    <img
+                        id="brand-logo-img"
+                        src="DM-LOGO-cmyk-transparent-bkg_2.png"
+                        alt="DM Die Makers Manufacturing — PT Adyawinsa Stamping Industries"
+                        class="hidden h-9 w-auto object-contain select-none"
+                    />
+                </div>
+
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
+                            Dies Machining &amp; Sub-Assy Process Flow Tracker
+                        </h1>
+                        <span class="px-2 py-0.5 text-[10px] font-mono font-bold rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            LIVE
+                        </span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">
+                        <span id="live-clock-header">--:--:-- WIB</span>
+                        <span>&bull;</span>
+                        <span>Running: <strong id="header-cnc-running" class="text-emerald-600 dark:text-emerald-400">0</strong></span>
+                        <span>&bull;</span>
+                        <span>CNC Hold: <strong id="header-cnc-hold" class="text-amber-600 dark:text-amber-400">0</strong></span>
+                        <span>&bull;</span>
+                        <span>PM/Perbaikan: <strong id="header-cnc-pm" class="text-rose-600 dark:text-rose-400">0</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aksi Global -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button
+                    type="button"
+                    onclick="openSoftFileModal(null, 3)"
+                    class="px-3 py-2 text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 border border-indigo-200 dark:border-indigo-800 rounded-xl transition flex items-center gap-1.5"
+                >
+                    <i data-lucide="file-up" class="w-3.5 h-3.5"></i>
+                    <span>Upload Soft-File</span>
+                </button>
+
+                <button
+                    type="button"
+                    onclick="exportToCSV()"
+                    class="px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition flex items-center gap-1.5"
+                >
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Export CSV</span>
+                </button>
+
+                <button
+                    type="button"
+                    onclick="openNewJobModal()"
+                    class="px-3.5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-xl shadow-xs transition flex items-center gap-1.5"
+                >
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Input Material Blocking</span>
+                </button>
+
+                <button
+                    type="button"
+                    onclick="toggleTheme()"
+                    title="Ganti Mode Gelap / Terang"
+                    class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition"
+                >
+                    <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigasi Tab Terpisah (Overview + 9 Tahapan) -->
+        <nav id="stage-tabs-nav" class="max-w-[1440px] mx-auto px-4 sm:px-6 pb-2.5 flex items-center gap-1.5 overflow-x-auto"></nav>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 space-y-6">
+        <!-- VIEW 0: OVERVIEW & 8 MESIN CNC -->
+        <section id="view-overview" class="space-y-6">
+            <!-- Kartu KPI -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-2xs">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Dies Terdaftar</div>
+                    <div id="kpi-total-jobs" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1 font-mono">0</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Alur material s/d assembly</div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-amber-200 dark:border-amber-900/60 shadow-2xs">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Dalam Antrian (Queue)</div>
+                    <div id="kpi-waiting-queue" class="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 mt-1 font-mono">0</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Menunggu eksekusi tiap tahap</div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-blue-200 dark:border-blue-900/60 shadow-2xs">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Sedang Diproses (WIP)</div>
+                    <div id="kpi-in-progress" class="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-400 mt-1 font-mono">0</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Drawing, CNC M1/M2 &amp; Sub-Assy</div>
+                </div>
+
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-emerald-200 dark:border-emerald-900/60 shadow-2xs">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Terkirim ke Assembly</div>
+                    <div id="kpi-delivered" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 font-mono">0</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Siap proses finishing</div>
+                </div>
+            </div>
+
+            <!-- Ringkasan 9 Tahapan -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Ringkasan Antrian &amp; Proses 9 Tahapan</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Klik kartu tahap untuk membuka workspace antrian dan proses secara terpisah</p>
+                    </div>
+                </div>
+                <div id="pipeline-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3"></div>
+            </div>
+
+            <!-- Monitoring Live 8 Unit Mesin CNC -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i data-lucide="cpu" class="w-4 h-4 text-blue-600"></i>
+                            <span>Monitoring Live 8 Unit Mesin CNC (Machining 1 &amp; 2)</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Atur status mesin (Running / Idle / Preventive / Perbaikan) &amp; tulis notifikasi perbaikan manual langsung pada tiap kartu mesin</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                        <input
+                            type="text"
+                            id="machine-notif-input"
+                            placeholder="Pesan notifikasi global (opsional)..."
+                            class="px-3 py-1.5 text-xs font-sans bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl w-56 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">
+                            RUNNING: <span id="machine-running-count">0</span>
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold">
+                            MENUNGGU LOADING: <span id="machine-waiting-loading-count">0</span>
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 font-bold">
+                            IDLE / READY: <span id="machine-idle-count">8</span>
+                        </span>
+                    </div>
+                </div>
+                <div id="machines-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+            </div>
+
+            <!-- Tabel Master Seluruh Dies -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xs overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Daftar Master Dies &amp; Posisi Alur</h2>
+                        <p id="table-count-info" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Menampilkan 0 dari 0 Dies</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                        <div class="relative flex-1 sm:w-64">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input
+                                type="text"
+                                id="search-input"
+                                oninput="renderOverviewTable()"
+                                placeholder="Cari Job No, Part, Tool Name, File..."
+                                class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            />
+                        </div>
+                        <select
+                            id="status-filter"
+                            onchange="renderOverviewTable()"
+                            class="px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold"
+                        >
+                            <option value="ALL">Semua Status</option>
+                            <option value="WAITING">Antrian (Queue)</option>
+                            <option value="IN_PROGRESS">Sedang Diproses</option>
+                            <option value="HOLD">Hold / Kendala</option>
+                            <option value="DELIVERED">Terkirim Assembly</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                <th class="py-3 px-4">Job / Customer</th>
+                                <th class="py-3 px-4">Nama Dies / Tool Name</th>
+                                <th class="py-3 px-4 text-center">Qty</th>
+                                <th class="py-3 px-4">Material / Dimensi</th>
+                                <th class="py-3 px-4">Tahap &amp; Status</th>
+                                <th class="py-3 px-4">Lokasi / PIC</th>
+                                <th class="py-3 px-4 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="job-table-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+                    </table>
+                </div>
+
+                <div id="empty-state" class="hidden py-14 text-center px-4">
+                    <i data-lucide="folder-search" class="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto mb-2"></i>
+                    <p class="text-sm font-bold text-slate-600 dark:text-slate-300">Tidak ada data Dies yang cocok</p>
+                    <p class="text-xs text-slate-400 mt-1">Ubah kata kunci pencarian atau filter status.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 1..9: WORKSPACE ANTRIAN & PROSES TERPISAH PER TAHAPAN -->
+        <section id="view-stage-workspace" class="hidden space-y-5">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-2xs space-y-4">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div class="flex items-start gap-3.5">
+                        <div id="stage-ws-icon-box" class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <i data-lucide="layers" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="stage-ws-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-extrabold bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                                    TAHAP 1 DARI 9
+                                </span>
+                                <span id="stage-ws-next-hint" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></span>
+                            </div>
+                            <h2 id="stage-ws-title" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-1"></h2>
+                            <p id="stage-ws-desc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5"></p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                        <div class="relative flex-1 sm:w-56">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input
+                                type="text"
+                                id="stage-search-input"
+                                oninput="renderStageWorkspace()"
+                                placeholder="Filter di tahap ini..."
+                                class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            />
+                        </div>
+                        <button
+                            type="button"
+                            id="stage-upload-softfile-btn"
+                            onclick="openSoftFileModal(null, activeTab)"
+                            class="hidden px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl shadow-xs transition flex items-center gap-1.5"
+                        >
+                            <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+                            <span>+ Soft-File Drawing</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bar Standar Format Soft-File (Tahap 3 & 6) -->
+                <div id="stage-softfile-spec-bar" class="hidden p-3.5 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="softfile-spec-title" class="font-bold text-indigo-900 dark:text-indigo-200"></span>
+                        <div id="softfile-allowed-badges" class="flex flex-wrap items-center gap-1"></div>
+                    </div>
+                    <span id="softfile-spec-desc" class="text-indigo-700 dark:text-indigo-300"></span>
+                </div>
+
+                <!-- Mini Grid 8 Mesin CNC (Tahap 4 & 7) -->
+                <div id="stage-cnc-bar" class="hidden pt-3 border-t border-slate-200 dark:border-slate-800">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                        Status Cepat 8 Unit Mesin CNC (Klik Preventive atau Perbaikan)
+                    </div>
+                    <div id="stage-cnc-mini-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Dua Kolom Terpisah: Antrian Masuk vs Sedang Diproses -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+                <!-- Kolom Kiri: Antrian Masuk -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-amber-200/80 dark:border-amber-900/50 shadow-2xs space-y-4">
+                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                                <h3 id="queue-col-title" class="text-xs sm:text-sm font-extrabold tracking-wide text-slate-900 dark:text-white">ANTRIAN MASUK</h3>
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Diurutkan berdasarkan prioritas &amp; waktu masuk antrian</p>
+                        </div>
+                        <span id="queue-col-count" class="px-2.5 py-1 rounded-full text-xs font-mono font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">0</span>
+                    </div>
+                    <div id="stage-queue-list" class="space-y-3"></div>
+                </div>
+
+                <!-- Kolom Kanan: Sedang Diproses -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-blue-200/80 dark:border-blue-900/50 shadow-2xs space-y-4">
+                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-600 animate-pulse"></span>
+                                <h3 id="active-col-title" class="text-xs sm:text-sm font-extrabold tracking-wide text-slate-900 dark:text-white">SEDANG DIPROSES</h3>
+                            </div>
+                            <p id="active-col-sub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5"></p>
+                        </div>
+                        <span id="active-col-count" class="px-2.5 py-1 rounded-full text-xs font-mono font-extrabold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">0</span>
+                    </div>
+                    <div id="stage-active-list" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL 1: INPUT MATERIAL BLOCKING BARU (DENGAN TOOL NAME) -->
+    <div id="new-job-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-lg w-full overflow-hidden shadow-2xl my-auto">
+            <div class="px-6 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-extrabold">Input Penerimaan Material Blocking</h3>
+                    <p class="text-xs text-blue-100">Masuk ke Antrian Tahap 1 (Penerimaan Material Blocking)</p>
+                </div>
+                <button type="button" onclick="closeModal('new-job-modal')" class="p-1.5 rounded-lg hover:bg-white/15 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleNewJobSubmit(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nomor Job / WO *</label>
+                        <input type="text" id="nj-job-number" required placeholder="WO-2026-009" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Customer / Line *</label>
+                        <input type="text" id="nj-customer" required placeholder="Toyota / Line B" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Part / Dies *</label>
+                        <input type="text" id="nj-part-name" required placeholder="Upper Panel Die #04" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tool Name *</label>
+                        <input type="text" id="nj-tool-name" required placeholder="Op10 Draw / Op30 Trim" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Grade Material Blocking *</label>
+                        <input type="text" id="nj-material" required placeholder="FC300 / S45C Block" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Qty (Unit / Set) *</label>
+                        <input type="number" id="nj-qty" required min="1" value="1" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Dimensi Blocking (mm) *</label>
+                    <input type="text" id="nj-dimension" required value="1200 x 850 x 380" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Prioritas Antrian</label>
+                        <select id="nj-priority" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="Normal">Normal</option>
+                            <option value="High">High</option>
+                            <option value="Urgent">Urgent</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">PIC Penerima *</label>
+                        <input type="text" id="nj-pic" required placeholder="Yogi Wahyu N" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Catatan Kedatangan Material</label>
+                    <textarea id="nj-note" rows="2" placeholder="No. SJ supplier, kondisi blocking, dll." class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('new-job-modal')" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition">Batal</button>
+                    <button type="submit" class="px-4 py-2 text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-xl shadow transition">Simpan ke Antrian</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: AKSI MULAI / SELESAI PROSES -->
+    <div id="action-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-lg w-full overflow-hidden shadow-2xl my-auto">
+            <div class="px-6 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex items-center justify-between">
+                <h3 id="act-title" class="text-base font-extrabold">Proses Tahapan</h3>
+                <button type="button" onclick="closeModal('action-modal')" class="p-1.5 rounded-lg hover:bg-white/15 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleActionSubmit(event)" class="p-6 space-y-4">
+                <input type="hidden" id="act-job-id" />
+                <input type="hidden" id="act-mode" />
+
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div>
+                        <span class="font-mono font-extrabold text-blue-600 dark:text-blue-400" id="act-job-number"></span>
+                        <span class="text-slate-500 dark:text-slate-400 ml-1" id="act-part-name"></span>
+                    </div>
+                    <div class="font-mono text-[11px] font-bold">
+                        <span id="act-from-state" class="text-slate-600 dark:text-slate-300"></span>
+                        <span class="mx-1 text-slate-400">&rarr;</span>
+                        <span id="act-to-state" class="text-emerald-600 dark:text-emerald-400"></span>
+                    </div>
+                </div>
+
+                <div id="act-dynamic-fields" class="space-y-3"></div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Prioritas</label>
+                    <select id="act-priority" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="Normal">Normal</option>
+                        <option value="High">High</option>
+                        <option value="Urgent">Urgent</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Catatan Proses / Handover</label>
+                    <textarea id="act-note" rows="2" placeholder="Catatan tool/cutter, revisi drawing, atau kondisi part..." class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('action-modal')" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition">Batal</button>
+                    <button id="act-submit-btn" type="submit" class="px-4 py-2 text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow transition flex items-center gap-1.5">
+                        <span id="act-submit-label">Simpan</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: UPLOAD SOFT-FILE DRAWING PROGRAM -->
+    <div id="softfile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-lg w-full overflow-hidden shadow-2xl my-auto">
+            <div class="px-6 py-4 bg-gradient-to-r from-indigo-600 to-violet-600 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-extrabold">Registrasi / Lampirkan Soft-File Drawing</h3>
+                    <p class="text-xs text-indigo-100">Format didukung: <span id="sf-allowed-hint" class="font-mono font-bold">JPG, PDF, DWG, STP</span></p>
+                </div>
+                <button type="button" onclick="closeModal('softfile-modal')" class="p-1.5 rounded-lg hover:bg-white/15 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleSoftFileSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Pilih Dies / Work Order *</label>
+                    <select id="sf-job-select" required class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tahap Penerimaan *</label>
+                        <select id="sf-stage-select" onchange="updateSoftFileFormatOptions()" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="3">Tahap 3: Drawing Program M1</option>
+                            <option value="6">Tahap 6: Drawing Program M2</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Format File *</label>
+                        <select id="sf-format" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-mono font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="JPG">JPG</option>
+                            <option value="PDF">PDF</option>
+                            <option value="DWG">DWG</option>
+                            <option value="STP">STP</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Pilih File Lokal (Opsional untuk Preview Langsung)</label>
+                    <input type="file" id="sf-file-input" accept=".jpg,.jpeg,.pdf,.dwg,.stp,.step,image/*,application/pdf" onchange="handleLocalFilePicked(event)" class="block w-full text-xs text-slate-500 dark:text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 dark:file:bg-indigo-950 dark:file:text-indigo-300 cursor-pointer" />
+                    <p id="sf-file-status" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Jika tidak memilih file lokal, Anda tetap dapat mendaftarkan record soft-file dengan nama file &amp; revisi program di bawah.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Soft-File *</label>
+                        <input type="text" id="sf-file-name" required placeholder="DOOR_PANEL_M1_R1.pdf" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Revisi</label>
+                        <input type="text" id="sf-revision" value="Rev 1" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Ukuran File</label>
+                        <input type="text" id="sf-file-size" placeholder="4.2 MB" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Pengunggah / CAM Engineer *</label>
+                        <input type="text" id="sf-uploaded-by" required placeholder="Rizky Pratama" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Catatan Program / Revisi</label>
+                    <textarea id="sf-notes" rows="2" placeholder="Catatan datum, origin point, stok allowance, dll." class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('softfile-modal')" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition">Batal</button>
+                    <button type="submit" class="px-4 py-2 text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl shadow transition">Simpan Soft-File</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 4: PREVIEW SOFT-FILE DRAWING -->
+    <div id="preview-modal" onclick="if(event.target === this) closeModal('preview-modal')" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-950/75 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-3xl w-full overflow-hidden shadow-2xl my-auto">
+            <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between gap-3 border-b border-slate-800">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span id="prev-format-badge" class="px-2 py-0.5 rounded font-mono text-[10px] font-extrabold bg-indigo-500 text-white">PDF</span>
+                        <h3 id="prev-file-name" class="text-sm font-extrabold font-mono truncate">drawing.pdf</h3>
+                    </div>
+                    <p id="prev-meta" class="text-[11px] text-slate-300 truncate mt-0.5"></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a id="prev-download-link" href="#" download class="hidden px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">Unduh File</a>
+                    <button type="button" onclick="closeModal('preview-modal')" class="p-1.5 rounded-lg hover:bg-white/15 transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="prev-body" class="p-5 bg-slate-50 dark:bg-slate-950/60 max-h-[72vh] overflow-y-auto space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: KONFIRMASI HAPUS DATA (TANPA confirm() / alert()) -->
+    <div id="delete-confirm-modal" onclick="if(event.target === this) closeModal('delete-confirm-modal')" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-rose-200 dark:border-rose-900/70 max-w-md w-full overflow-hidden shadow-2xl">
+            <div class="px-5 py-4 bg-rose-600 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="trash-2" class="w-5 h-5"></i>
+                    <h3 class="text-sm sm:text-base font-extrabold">Konfirmasi Hapus Data</h3>
+                </div>
+                <button type="button" onclick="closeModal('delete-confirm-modal')" class="p-1 rounded-lg hover:bg-white/15 transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-3">
+                <p class="text-sm text-slate-700 dark:text-slate-200">
+                    Apakah Anda yakin ingin menghapus data <strong id="del-job-label" class="font-mono text-rose-600 dark:text-rose-400"></strong>?
+                </p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Data yang dihapus akan hilang dari antrian, proses, daftar master, dan riwayat traceability.</p>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('delete-confirm-modal')" class="px-4 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition">Batal</button>
+                    <button type="button" onclick="confirmDeleteJob()" class="px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 rounded-xl shadow transition">Ya, Hapus Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 6: EDIT DATA DIES / ITEM -->
+    <div id="edit-job-modal" onclick="if(event.target === this) closeModal('edit-job-modal')" class="fixed inset-0 z-[75] hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-lg w-full overflow-hidden shadow-2xl my-auto">
+            <div class="px-6 py-4 bg-gradient-to-r from-amber-500 to-orange-600 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-extrabold">Edit Data Dies / Job</h3>
+                    <p class="text-xs text-amber-50">Perbarui informasi job, tool name, qty, material, dan PIC</p>
+                </div>
+                <button type="button" onclick="closeModal('edit-job-modal')" class="p-1.5 rounded-lg hover:bg-white/15 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleEditJobSubmit(event)" class="p-6 space-y-4">
+                <input type="hidden" id="ej-job-id" />
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nomor Job / WO *</label>
+                        <input type="text" id="ej-job-number" required placeholder="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-mono focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Customer / Line *</label>
+                        <input type="text" id="ej-customer" required class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Nama Part / Dies *</label>
+                        <input type="text" id="ej-part-name" required class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tool Name *</label>
+                        <input type="text" id="ej-tool-name" required class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Qty *</label>
+                        <input type="number" id="ej-qty" required min="1" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-mono focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Grade Material Blocking *</label>
+                        <input type="text" id="ej-material" required class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Dimensi Blocking (mm) *</label>
+                        <input type="text" id="ej-dimension" required class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-mono focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Prioritas Antrian</label>
+                        <select id="ej-priority" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <option value="Normal">Normal</option>
+                            <option value="High">High</option>
+                            <option value="Urgent">Urgent</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">PIC / Operator *</label>
+                    <input type="text" id="ej-pic" required class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Catatan Perubahan</label>
+                    <textarea id="ej-note" rows="2" placeholder="Alasan atau catatan edit data..." class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('edit-job-modal')" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition">Batal</button>
+                    <button type="submit" class="px-4 py-2 text-xs sm:text-sm font-bold text-white bg-amber-600 hover:bg-amber-500 rounded-xl shadow transition">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- DRAWER DETAIL & TRACEABILITY -->
+    <div id="detail-drawer" onclick="if(event.target === this) closeModal('detail-drawer')" class="fixed inset-0 z-50 hidden justify-end bg-slate-950/60 backdrop-blur-xs">
+        <div class="ml-auto w-full max-w-xl bg-white dark:bg-slate-900 h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-hidden">
+            <div class="overflow-y-auto p-5 sm:p-6 space-y-5">
+                <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span id="det-job-number" class="font-mono text-base font-extrabold text-blue-600 dark:text-blue-400"></span>
+                            <span id="det-priority-badge"></span>
+                        </div>
+                        <h3 id="det-part-name" class="text-lg font-extrabold text-slate-900 dark:text-white mt-1"></h3>
+                        <p id="det-customer" class="text-xs text-slate-500 dark:text-slate-400"></p>
+                    </div>
+                    <button type="button" onclick="closeModal('detail-drawer')" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700/80">
+                    <div>
+                        <span class="text-slate-400 block text-[11px]">Material Blocking</span>
+                        <strong id="det-material" class="text-slate-800 dark:text-slate-100"></strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[11px]">Qty / Dimensi (mm)</span>
+                        <strong id="det-dimension" class="font-mono text-slate-800 dark:text-slate-100"></strong>
+                    </div>
+                    <div class="col-span-2">
+                        <span class="text-slate-400 block text-[11px]">Tool Name</span>
+                        <strong id="det-tool-name" class="text-indigo-600 dark:text-indigo-400"></strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[11px]">Tahapan Saat Ini</span>
+                        <strong id="det-stage" class="text-blue-600 dark:text-blue-400"></strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[11px]">Lokasi / Mesin</span>
+                        <strong id="det-location" class="text-slate-800 dark:text-slate-100"></strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[11px]">PIC / Operator</span>
+                        <strong id="det-pic" class="text-slate-800 dark:text-slate-100"></strong>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[11px]">No. Drawing / Program</span>
+                        <strong id="det-drawing" class="font-mono text-indigo-600 dark:text-indigo-400"></strong>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700/80 space-y-2">
+                    <label for="det-pic-input" class="block text-xs font-bold text-slate-700 dark:text-slate-200">Edit Nama PIC / Operator Manual</label>
+                    <div class="flex items-center gap-2">
+                        <input
+                            type="text"
+                            id="det-pic-input"
+                            placeholder="Ketik nama PIC baru..."
+                            class="flex-1 px-3 py-2 text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        />
+                        <button type="button" onclick="updatePicManual()" class="px-3.5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl transition">Simpan PIC</button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200 dark:border-slate-700/80 space-y-2">
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Status Kendala / Hold Job</label>
+                    <div class="flex items-center gap-2">
+                        <select id="det-hold-select" class="flex-1 px-3 py-2 text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="Normal">Normal (Tidak Ada Kendala)</option>
+                            <option value="Hold Material">Hold Material</option>
+                            <option value="Hold Drawing">Hold Drawing</option>
+                            <option value="Hold Tooling">Hold Tooling</option>
+                            <option value="Hold Mesin">Hold Mesin</option>
+                        </select>
+                        <button type="button" onclick="updateHoldStatus()" class="px-3.5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-xl transition">Update</button>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Soft-File Drawing Terlampir</h4>
+                    <div id="det-softfiles-list" class="space-y-2"></div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Riwayat Traceability Alur Proses</h4>
+                    <div id="det-history-list" class="space-y-2.5"></div>
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <button
+                        type="button"
+                        onclick="if(activeDetailJobId) openEditJobModal(activeDetailJobId)"
+                        class="px-3.5 py-2 text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-600 hover:text-white border border-amber-200 dark:border-amber-800 rounded-xl transition flex items-center gap-1.5"
+                    >
+                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        <span>Edit Data</span>
+                    </button>
+                    <button
+                        type="button"
+                        onclick="if(activeDetailJobId) requestDeleteJob(activeDetailJobId)"
+                        class="px-3.5 py-2 text-xs font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-600 hover:text-white border border-rose-200 dark:border-rose-800 rounded-xl transition flex items-center gap-1.5"
+                    >
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        <span>Hapus Data Ini</span>
+                    </button>
+                </div>
+                <button type="button" onclick="closeModal('detail-drawer')" class="px-4 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition">Tutup Drawer</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        }
+
+        const STORAGE_KEY = "dyw_dies_machining_flow_v4";
+        const THEME_KEY = "dyw_dies_theme_v1";
+        const PM_STORAGE_KEY = "dyw_cnc_pm_state_v1";
+
+        const STAGES = [
+            { id: 1, short: "Material Blocking", name: "1. Penerimaan Material Blocking", desc: "Penerimaan blocking material dari supplier & pemeriksaan awal sebelum masuk storage", icon: "package-check", queueTitle: "Antrian Masuk Material Blocking", activeTitle: "Sedang Diperiksa (Incoming)", startBtnText: "Mulai Cek Material", completeBtnText: "Selesai & Kirim ke Storage" },
+            { id: 2, short: "Storage Pre-MC", name: "2. Storage Sebelum Machining", desc: "Penyimpanan blocking material di rak storage pre-machining sebelum drawing turun", icon: "warehouse", queueTitle: "Antrian Masuk Storage Pre-Machining", activeTitle: "Tersimpan di Storage Pre-Machining", startBtnText: "Tempatkan di Storage", completeBtnText: "Selesai & Kirim ke Drawing M1" },
+            { id: 3, short: "Drawing M1", name: "3. Penerimaan Drawing Program M1", desc: "Antrian & validasi data soft-file drawing program (JPG, PDF, DWG, STP) sebelum Machining 1", icon: "file-code-2", queueTitle: "Antrian Data Soft-File Drawing M1 (JPG, PDF, DWG, STP)", activeTitle: "Sedang Divalidasi Drawing / CAM M1", startBtnText: "Mulai Validasi Drawing M1", completeBtnText: "Approve & Kirim ke Antrian M1" },
+            { id: 4, short: "Machining 1", name: "4. Machining 1", desc: "Proses CNC Machining 1 pada Makino 1–6, Hartford Kecil & Hartford Besar dengan timer real-time", icon: "cpu", queueTitle: "Antrian Masuk Machining 1", activeTitle: "Sedang Machining 1 (Live Timer)", startBtnText: "Pilih Mesin & Start M1", completeBtnText: "Stop & Selesai M1" },
+            { id: 5, short: "Sub Assy 1", name: "5. Sub Assy 1", desc: "Proses perakitan sub-assembly 1 setelah selesai Machining 1 dengan timer real-time", icon: "wrench", queueTitle: "Antrian Masuk Sub Assy 1", activeTitle: "Sedang Sub Assy 1 (Live Timer)", startBtnText: "Mulai Sub Assy 1", completeBtnText: "Stop & Kirim ke Drawing M2" },
+            { id: 6, short: "Drawing M2", name: "6. Penerimaan Drawing Program M2", desc: "Antrian & validasi data soft-file drawing program (JPG, PDF, DWG, STP) sebelum Machining 2", icon: "file-sliders", queueTitle: "Antrian Data Soft-File Drawing M2 (JPG, PDF, DWG, STP)", activeTitle: "Sedang Divalidasi Drawing / CAM M2", startBtnText: "Mulai Validasi Drawing M2", completeBtnText: "Approve & Kirim ke Antrian M2" },
+            { id: 7, short: "Machining 2", name: "7. Machining 2", desc: "Proses CNC Machining 2 pada Makino 1–6, Hartford Kecil & Hartford Besar dengan timer real-time", icon: "cog", queueTitle: "Antrian Masuk Machining 2", activeTitle: "Sedang Machining 2 (Live Timer)", startBtnText: "Pilih Mesin & Start M2", completeBtnText: "Stop & Selesai M2" },
+            { id: 8, short: "Sub Assy 2", name: "8. Sub Assy 2", desc: "Proses perakitan sub-assembly 2 setelah pekerjaan Machining 2 dengan timer real-time", icon: "layers", queueTitle: "Antrian Masuk Sub Assy 2", activeTitle: "Sedang Sub Assy 2 (Live Timer)", startBtnText: "Mulai Sub Assy 2", completeBtnText: "Stop & Kirim ke Assembly" },
+            { id: 9, short: "Assembly", name: "9. Kirim ke Assembly (Finishing)", desc: "Serah terima dies ke bagian Assembly untuk proses finishing & tryout", icon: "truck", queueTitle: "Antrian Kirim ke Assembly (Finishing)", activeTitle: "Terkirim ke Dept. Assembly", startBtnText: "Serahkan ke Assembly", completeBtnText: "Selesai" }
+        ];
+
+        const CNC_MACHINES = [
+            { name: "Makino 1", type: "5-Axis / Horizontal CNC" },
+            { name: "Makino 2", type: "5-Axis / Horizontal CNC" },
+            { name: "Makino 3", type: "Vertical High-Speed CNC" },
+            { name: "Makino 4", type: "Vertical High-Speed CNC" },
+            { name: "Makino 5", type: "Vertical CNC Machining Center" },
+            { name: "Makino 6", type: "Vertical CNC Machining Center" },
+            { name: "Hartford Kecil", type: "Double Column Bridge CNC (Compact)" },
+            { name: "Hartford Besar", type: "Double Column Bridge CNC (Heavy)" }
+        ];
+
+        const SOFTFILE_FORMATS_BY_STAGE = { 3: ["JPG", "PDF", "DWG", "STP"], 6: ["JPG", "PDF", "DWG", "STP"] };
+        const PRIORITY_WEIGHT = { Urgent: 3, High: 2, Normal: 1 };
+
+        let activeTab = 0;
+        let activeDetailJobId = null;
+        let pendingDeleteJobId = null;
+        let pendingLocalFileDataUrl = null;
+        let pendingLocalFileMime = null;
+        let jobs = [];
+        let machineMaintenance = {};
+        let manualMachineStatus = {};
+
+        function getTimestampIndo(date = new Date()) {
+            return date.toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        }
+
+        function getTimeOnlyIndo(ms = Date.now()) {
+            return new Date(ms).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+        }
+
+        function formatDurationHMS(totalMs) {
+            const safeSec = Math.max(0, Math.floor((totalMs || 0) / 1000));
+            const h = Math.floor(safeSec / 3600);
+            const m = Math.floor((safeSec % 3600) / 60);
+            const s = safeSec % 60;
+            return [h, m, s].map(v => String(v).padStart(2, "0")).join(":");
+        }
+
+        function computeLiveTiming(job, now = Date.now()) {
+            const baseRun = job.accumulatedRunMs || 0;
+            const baseHold = job.accumulatedHoldMs || 0;
+            const isPaused = Boolean(job.isTimerPaused || job.holdFlag !== "Normal");
+            let liveRun = baseRun;
+            let liveHold = baseHold;
+            if (job.stageState === "IN_PROGRESS" && job.processStartedAt) {
+                if (isPaused) {
+                    const holdStart = job.lastHoldStartedAt || job.lastResumedAt || job.processStartedAt;
+                    liveHold += Math.max(0, now - holdStart);
+                } else {
+                    const runStart = job.lastResumedAt || job.processStartedAt;
+                    liveRun += Math.max(0, now - runStart);
+                }
+            }
+            return {
+                runMs: liveRun,
+                holdMs: liveHold,
+                isPaused,
+                startClock: job.processStartedAt ? getTimeOnlyIndo(job.processStartedAt) : "-"
+            };
+        }
+
+        function createSeedJobs() {
+            const now = Date.now();
+            return [
+                {
+                    id: "job-001", jobNumber: "WO-2026-001", customer: "Toyota / Line A", partName: "Front Fender LH Draw Die",
+                    toolName: "OP 10 Draw", qty: 1, material: "FC300 + SKD11 Insert", dimension: "1650 x 1100 x 450", priority: "Urgent",
+                    currentStage: 4, stageState: "IN_PROGRESS", currentLocation: "Makino 1", currentPic: "Agus Wijaya",
+                    drawingNumber: "DWG-TYT-001-M1", holdFlag: "Normal", processStartedAt: now - 5400000, lastResumedAt: now - 5400000,
+                    lastHoldStartedAt: null, lastStoppedAt: null, accumulatedRunMs: 0, accumulatedHoldMs: 0, isTimerPaused: false,
+                    softFiles: [
+                        { id: "sf-101", stageId: 3, format: "PDF", fileName: "TYT_FENDER_LH_M1_R2.pdf", revision: "Rev 2", fileSize: "5.8 MB", uploadedBy: "Rizky Pratama", uploadedAt: "15 Des 2026, 08:15:00", notes: "Datum A & B terverifikasi" }
+                    ],
+                    history: [
+                        { stageId: 1, stageName: STAGES[0].name, action: "Selesai Cek Material Blocking", timestamp: "14 Des 2026, 09:00:00", pic: "Yogi Wahyu N", machine: "Incoming QC", note: "Material FC300 bebas retak" },
+                        { stageId: 4, stageName: STAGES[3].name, action: "Start Machining 1", timestamp: getTimestampIndo(new Date(now - 5400000)), pic: "Agus Wijaya", machine: "Makino 1", note: "Cutter D32 bullnose" }
+                    ]
+                },
+                {
+                    id: "job-002", jobNumber: "WO-2026-002", customer: "Honda / Line C", partName: "Rear Quarter Inner Trim Die",
+                    toolName: "Op 20 Rest", qty: 2, material: "S45C Block", dimension: "1420 x 920 x 390", priority: "High",
+                    currentStage: 4, stageState: "WAITING", currentLocation: "Machining 1 Queue", currentPic: "Rizky Pratama",
+                    drawingNumber: "DWG-HND-002-M1", holdFlag: "Normal", processStartedAt: null, lastResumedAt: null,
+                    lastHoldStartedAt: null, lastStoppedAt: null, accumulatedRunMs: 0, accumulatedHoldMs: 0, isTimerPaused: false,
+                    softFiles: [
+                        { id: "sf-103", stageId: 3, format: "DWG", fileName: "HND_QUARTER_M1_R1.dwg", revision: "Rev 1", fileSize: "8.1 MB", uploadedBy: "Dian Saputra", uploadedAt: "16 Des 2026, 07:45:00", notes: "2D section & clamp layout" }
+                    ],
+                    history: [
+                        { stageId: 3, stageName: STAGES[2].name, action: "Approve Soft-File Drawing M1", timestamp: "16 Des 2026, 08:10:00", pic: "Rizky Pratama", machine: "CAM Room", note: "Siap masuk antrian M1" }
+                    ]
+                },
+                {
+                    id: "job-003", jobNumber: "WO-2026-003", customer: "Suzuki / Line B", partName: "Roof Bow Reinforcement Die",
+                    toolName: "Op 10 Draw", qty: 1, material: "FC300 Block", dimension: "1280 x 780 x 360", priority: "Normal",
+                    currentStage: 5, stageState: "IN_PROGRESS", currentLocation: "Sub Assy Area 1", currentPic: "Hendra Kusuma",
+                    drawingNumber: "DWG-SZK-003-SA1", holdFlag: "Normal", processStartedAt: now - 2700000, lastResumedAt: now - 2700000,
+                    lastHoldStartedAt: null, lastStoppedAt: null, accumulatedRunMs: 0, accumulatedHoldMs: 0, isTimerPaused: false,
+                    softFiles: [],
+                    history: [
+                        { stageId: 5, stageName: STAGES[4].name, action: "Start Sub Assy 1", timestamp: getTimestampIndo(new Date(now - 2700000)), pic: "Hendra Kusuma", machine: "Sub Assy Area 1", note: "Fitting guide post & dowel" }
+                    ]
+                },
+                {
+                    id: "job-004", jobNumber: "WO-2026-004", customer: "Daihatsu / Line A", partName: "Hood Outer Panel Forming Die",
+                    toolName: "Op 10 Draw", qty: 1, material: "FC300 + SKD11", dimension: "1780 x 1240 x 480", priority: "High",
+                    currentStage: 7, stageState: "IN_PROGRESS", currentLocation: "Hartford Besar", currentPic: "Eko Prasetyo",
+                    drawingNumber: "DWG-DHI-004-M2", holdFlag: "Normal", processStartedAt: now - 3900000, lastResumedAt: now - 3900000,
+                    lastHoldStartedAt: null, lastStoppedAt: null, accumulatedRunMs: 0, accumulatedHoldMs: 0, isTimerPaused: false,
+                    softFiles: [
+                        { id: "sf-106", stageId: 6, format: "STP", fileName: "DHI_HOOD_M2_FINISHING.stp", revision: "Rev 3", fileSize: "34.2 MB", uploadedBy: "Rizky Pratama", uploadedAt: "16 Des 2026, 06:30:00", notes: "Finishing cavity M2" }
+                    ],
+                    history: [
+                        { stageId: 7, stageName: STAGES[6].name, action: "Start Machining 2", timestamp: getTimestampIndo(new Date(now - 3900000)), pic: "Eko Prasetyo", machine: "Hartford Besar", note: "Finishing contour M2" }
+                    ]
+                },
+                {
+                    id: "job-005", jobNumber: "WO-2026-005", customer: "Mitsubishi / Line B", partName: "Side Sill Inner Stamping Die",
+                    toolName: "Op10 Draw", qty: 2, material: "FC300 Block", dimension: "1920 x 860 x 410", priority: "Normal",
+                    currentStage: 1, stageState: "WAITING", currentLocation: "Receiving Area", currentPic: "Yogi Wahyu N",
+                    drawingNumber: "DWG-MTB-005-BLK", holdFlag: "Normal", processStartedAt: null, lastResumedAt: null,
+                    lastHoldStartedAt: null, lastStoppedAt: null, accumulatedRunMs: 0, accumulatedHoldMs: 0, isTimerPaused: false,
+                    softFiles: [],
+                    history: [
+                        { stageId: 1, stageName: STAGES[0].name, action: "Masuk Antrian Penerimaan Material Blocking", timestamp: "16 Des 2026, 09:15:00", pic: "Yogi Wahyu N", machine: "Receiving Area", note: "Blocking baru tiba dari supplier" }
+                    ]
+                },
+                {
+                    id: "job-008", jobNumber: "WO-2026-008", customer: "Suzuki / Line B", partName: "Floor Pan Cross Member Die",
+                    toolName: "Op10 Dra", qty: 1, material: "FC300 Block", dimension: "1490 x 980 x 400", priority: "Normal",
+                    currentStage: 9, stageState: "DELIVERED", currentLocation: "Dept. Assembly", currentPic: "Wahyu Hidayat",
+                    drawingNumber: "DWG-SZK-008-FIN", holdFlag: "Normal", processStartedAt: null, lastResumedAt: null,
+                    lastHoldStartedAt: null, lastStoppedAt: null, accumulatedRunMs: 0, accumulatedHoldMs: 0, isTimerPaused: false,
+                    softFiles: [],
+                    history: [
+                        { stageId: 9, stageName: STAGES[8].name, action: "Terkirim ke Dept. Assembly", timestamp: "15 Des 2026, 08:30:00", pic: "Wahyu Hidayat", machine: "Dept. Assembly", note: "Siap finishing & tryout" }
+                    ]
+                }
+            ];
+        }
+
+        function loadState() {
+            try {
+                const rawJobs = localStorage.getItem(STORAGE_KEY);
+                jobs = rawJobs ? JSON.parse(rawJobs) : createSeedJobs();
+                if (!Array.isArray(jobs) || !jobs.length) jobs = createSeedJobs();
+            } catch {
+                jobs = createSeedJobs();
+            }
+            try {
+                const rawPm = localStorage.getItem(PM_STORAGE_KEY);
+                if (rawPm) {
+                    const parsed = JSON.parse(rawPm);
+                    machineMaintenance = parsed.machineMaintenance || {};
+                    manualMachineStatus = parsed.manualMachineStatus || {};
+                }
+            } catch {
+                machineMaintenance = {};
+                manualMachineStatus = {};
+            }
+        }
+
+        function saveJobs() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(jobs)); } catch {}
+        }
+
+        function saveMachineState() {
+            try { localStorage.setItem(PM_STORAGE_KEY, JSON.stringify({ machineMaintenance, manualMachineStatus })); } catch {}
+        }
+
+        function setManualMachineStatus(machineName, newStatus) {
+            const clockNow = getTimeOnlyIndo(Date.now());
+            const perCardInput = document.getElementById(`machine-card-notif-${machineName.replace(/\s+/g, "-")}`);
+            const globalInput = document.getElementById("machine-notif-input");
+            const customMsg = (perCardInput?.value || globalInput?.value || "").trim();
+
+            machineMaintenance[machineName] = { active: false, mode: null, note: "", updatedAt: null };
+            manualMachineStatus[machineName] = {
+                status: newStatus === "RUNNING" ? "RUNNING" : "IDLE",
+                note: customMsg || (newStatus === "RUNNING" ? "Set manual RUNNING" : "Ready machining (idle)"),
+                updatedAt: clockNow
+            };
+            if (perCardInput) perCardInput.value = "";
+            saveMachineState();
+            renderAll();
+            showToast(`${machineName} diubah ke ${newStatus} (${clockNow} WIB).`);
+        }
+
+        function triggerMachineStatus(machineName, mode) {
+            const clockNow = getTimeOnlyIndo(Date.now());
+            const perCardInput = document.getElementById(`machine-card-notif-${machineName.replace(/\s+/g, "-")}`);
+            const globalInput = document.getElementById("machine-notif-input");
+            const manualText = (perCardInput?.value || globalInput?.value || "").trim();
+            const labelMode = mode === "PREVENTIVE" ? "PREVENTIVE" : "PERBAIKAN";
+            const finalNote = manualText || (mode === "PREVENTIVE" ? `Jadwal Preventive Maintenance ${machineName}` : `Notifikasi Perbaikan ${machineName}`);
+
+            machineMaintenance[machineName] = { active: true, mode: labelMode, note: finalNote, updatedAt: clockNow };
+            manualMachineStatus[machineName] = { status: labelMode, note: finalNote, updatedAt: clockNow };
+            if (perCardInput) perCardInput.value = "";
+            saveMachineState();
+            renderAll();
+            showToast(`[${labelMode}] ${machineName} (${clockNow} WIB): ${finalNote}`);
+        }
+
+        function renderMachines() {
+            const container = document.getElementById("machines-container");
+            if (!container) return;
+            let runningCount = 0;
+            let holdCount = 0;
+            let pmCount = 0;
+            const waitingMachiningJobs = jobs.filter(j => (j.currentStage === 4 || j.currentStage === 7) && j.stageState === "WAITING");
+
+            container.innerHTML = CNC_MACHINES.map(m => {
+                const activeJob = jobs.find(j => (j.currentStage === 4 || j.currentStage === 7) && j.stageState === "IN_PROGRESS" && j.currentLocation === m.name);
+                const pmInfo = machineMaintenance[m.name];
+                const manualInfo = manualMachineStatus[m.name];
+                const isAlert = Boolean(pmInfo && pmInfo.active);
+                const isRunning = Boolean(activeJob || (!isAlert && manualInfo?.status === "RUNNING"));
+
+                if (isAlert) pmCount++;
+                else if (isRunning) {
+                    runningCount++;
+                    if (activeJob && (activeJob.isTimerPaused || activeJob.holdFlag !== "Normal")) holdCount++;
+                }
+
+                const isWaitingLoading = !isAlert && !isRunning && waitingMachiningJobs.length > 0;
+                const statusLabel = isAlert ? pmInfo.mode : isRunning ? "RUNNING" : isWaitingLoading ? "MENUNGGU LOADING" : "IDLE / READY";
+                const cardStyle = isAlert ? "bg-rose-50/70 dark:bg-rose-950/25 border-rose-300 dark:border-rose-800"
+                    : isRunning ? "bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800/70"
+                    : isWaitingLoading ? "bg-amber-50/60 dark:bg-amber-950/20 border-amber-300 dark:border-amber-800/70"
+                    : "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700/80";
+                const badgeStyle = isAlert ? "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"
+                    : isRunning ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300"
+                    : isWaitingLoading ? "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+                    : "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200";
+                const inputId = `machine-card-notif-${m.name.replace(/\s+/g, "-")}`;
+                const noteText = isAlert ? pmInfo.note
+                    : activeJob ? `${activeJob.jobNumber} — ${activeJob.partName}`
+                    : isWaitingLoading ? `Siap loading: ${waitingMachiningJobs[0].jobNumber}`
+                    : (manualInfo?.note || "Ready machining (idle)");
+
+                return `
+                    <div class="p-3.5 rounded-2xl border ${cardStyle} flex flex-col justify-between gap-3 transition">
+                        <div class="space-y-1.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="text-xs font-extrabold text-slate-900 dark:text-white">${m.name}</div>
+                                    <div class="text-[10px] text-slate-500 dark:text-slate-400">${m.type}</div>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-full font-mono text-[10px] font-extrabold ${badgeStyle}">${statusLabel}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-600 dark:text-slate-300 bg-white/80 dark:bg-slate-900/70 px-2.5 py-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+                                <span class="font-semibold">Info:</span> <span class="break-words">${noteText}</span>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <input type="text" id="${inputId}" placeholder="Tulis notif perbaikan / catatan..." class="w-full px-2.5 py-1.5 text-[11px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                            <div class="grid grid-cols-2 gap-1.5">
+                                <button type="button" onclick="setManualMachineStatus('${m.name}', 'RUNNING')" class="py-1.5 px-2 rounded-xl text-[10px] font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white transition">Running</button>
+                                <button type="button" onclick="setManualMachineStatus('${m.name}', 'IDLE')" class="py-1.5 px-2 rounded-xl text-[10px] font-extrabold bg-slate-600 hover:bg-slate-500 text-white transition">Idle / Ready</button>
+                                <button type="button" onclick="triggerMachineStatus('${m.name}', 'PREVENTIVE')" class="py-1.5 px-2 rounded-xl text-[10px] font-extrabold bg-rose-600 hover:bg-rose-500 text-white transition">Preventive</button>
+                                <button type="button" onclick="triggerMachineStatus('${m.name}', 'PERBAIKAN')" class="py-1.5 px-2 rounded-xl text-[10px] font-extrabold bg-amber-600 hover:bg-amber-500 text-white transition">Perbaikan</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            const idleReadyCount = Math.max(0, CNC_MACHINES.length - runningCount - pmCount);
+            document.getElementById("machine-running-count").textContent = runningCount;
+            document.getElementById("machine-waiting-loading-count").textContent = waitingMachiningJobs.length > 0 ? idleReadyCount : 0;
+            document.getElementById("machine-idle-count").textContent = idleReadyCount;
+            document.getElementById("header-cnc-running").textContent = runningCount;
+            document.getElementById("header-cnc-hold").textContent = holdCount;
+            document.getElementById("header-cnc-pm").textContent = pmCount;
+        }
+
+        function renderAll() {
+            renderStageTabs();
+            renderKPIs();
+            renderPipelineSummary();
+            renderMachines();
+            renderOverviewTable();
+            renderStageWorkspace();
+            if (activeDetailJobId) renderDetailDrawerContent(activeDetailJobId);
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function renderStageTabs() {
+            const nav = document.getElementById("stage-tabs-nav");
+            if (!nav) return;
+            let html = `<button type="button" onclick="switchTab(0)" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 ${activeTab === 0 ? "bg-blue-600 text-white shadow-xs" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"}"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i><span>Overview &amp; 8 Mesin</span></button>`;
+            html += STAGES.map(st => {
+                const isSelected = activeTab === st.id;
+                const count = jobs.filter(j => j.currentStage === st.id && j.stageState !== "DELIVERED").length;
+                return `<button type="button" onclick="switchTab(${st.id})" class="px-2.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 ${isSelected ? "bg-slate-900 dark:bg-blue-600 text-white shadow-xs" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"}"><span class="font-mono text-[10px] opacity-80">${st.id}.</span><span>${st.short}</span><span class="px-1.5 rounded-full text-[10px] font-mono ${isSelected ? "bg-white/20 text-white" : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200"}">${count}</span></button>`;
+            }).join("");
+            nav.innerHTML = html;
+        }
+
+        function switchTab(tabId) {
+            activeTab = tabId;
+            document.getElementById("view-overview").classList.toggle("hidden", tabId !== 0);
+            document.getElementById("view-stage-workspace").classList.toggle("hidden", tabId === 0);
+            renderAll();
+        }
+
+        function renderKPIs() {
+            document.getElementById("kpi-total-jobs").textContent = jobs.length;
+            document.getElementById("kpi-waiting-queue").textContent = jobs.filter(j => j.stageState === "WAITING").length;
+            document.getElementById("kpi-in-progress").textContent = jobs.filter(j => j.stageState === "IN_PROGRESS").length;
+            document.getElementById("kpi-delivered").textContent = jobs.filter(j => j.stageState === "DELIVERED" || j.currentStage === 9).length;
+        }
+
+        function renderPipelineSummary() {
+            const grid = document.getElementById("pipeline-summary-grid");
+            if (!grid) return;
+            grid.innerHTML = STAGES.map(st => {
+                const q = jobs.filter(j => j.currentStage === st.id && j.stageState === "WAITING").length;
+                const p = jobs.filter(j => j.currentStage === st.id && (j.stageState === "IN_PROGRESS" || j.stageState === "DELIVERED")).length;
+                return `<button type="button" onclick="switchTab(${st.id})" class="text-left p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-blue-50/70 dark:hover:bg-blue-950/30 border border-slate-200 dark:border-slate-700/80 hover:border-blue-300 dark:hover:border-blue-700 transition group"><div class="flex items-center justify-between gap-2"><span class="text-[10px] font-mono font-extrabold text-blue-600 dark:text-blue-400">TAHAP ${st.id}</span><i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-600 transition"></i></div><div class="text-xs font-extrabold text-slate-800 dark:text-slate-100 mt-1 line-clamp-1">${st.short}</div><div class="flex items-center gap-2 mt-2.5 text-[11px] font-mono"><span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold">Q: ${q}</span><span class="px-2 py-0.5 rounded-md bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 font-bold">P: ${p}</span></div></button>`;
+            }).join("");
+        }
+
+        function getPriorityBadge(priority) {
+            if (priority === "Urgent") return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">URGENT</span>`;
+            if (priority === "High") return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300">HIGH</span>`;
+            return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">NORMAL</span>`;
+        }
+
+        function renderSoftFilesChips(job) {
+            const files = Array.isArray(job.softFiles) ? job.softFiles : [];
+            if (!files.length) return "";
+            return `<div class="flex flex-wrap gap-1 mt-2">${files.map(sf => `<button type="button" onclick="openFilePreview('${job.id}', '${sf.id}')" class="px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-[10px] font-mono font-bold inline-flex items-center gap-1 transition"><i data-lucide="eye" class="w-3 h-3"></i><span>${sf.format}</span><span class="max-w-[110px] truncate">${sf.fileName}</span></button>`).join("")}</div>`;
+        }
+
+        function renderOverviewTable() {
+            const tbody = document.getElementById("job-table-body");
+            const emptyState = document.getElementById("empty-state");
+            if (!tbody) return;
+            const query = (document.getElementById("search-input")?.value || "").trim().toLowerCase();
+            const statusFilter = document.getElementById("status-filter")?.value || "ALL";
+
+            const filtered = jobs.filter(j => {
+                if (statusFilter === "WAITING" && j.stageState !== "WAITING") return false;
+                if (statusFilter === "IN_PROGRESS" && j.stageState !== "IN_PROGRESS") return false;
+                if (statusFilter === "DELIVERED" && !(j.stageState === "DELIVERED" || j.currentStage === 9)) return false;
+                if (statusFilter === "HOLD" && j.holdFlag === "Normal" && !j.isTimerPaused) return false;
+                if (!query) return true;
+                return `${j.jobNumber} ${j.customer} ${j.partName} ${j.toolName || ""} ${j.material} ${j.drawingNumber} ${j.currentLocation} ${j.currentPic}`.toLowerCase().includes(query);
+            });
+
+            document.getElementById("table-count-info").textContent = `Menampilkan ${filtered.length} dari ${jobs.length} Dies`;
+            if (!filtered.length) {
+                tbody.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+            emptyState.classList.add("hidden");
+
+            tbody.innerHTML = filtered.map(j => {
+                const st = STAGES.find(s => s.id === j.currentStage) || STAGES[0];
+                const isHold = j.holdFlag !== "Normal" || j.isTimerPaused;
+                const statusBadge = isHold ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">HOLD</span>`
+                    : (j.stageState === "DELIVERED" || j.currentStage === 9) ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">TERKIRIM ASSEMBLY</span>`
+                    : j.stageState === "IN_PROGRESS" ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">SEDANG DIPROSES</span>`
+                    : `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">ANTRIAN</span>`;
+                return `
+                    <tr class="hover:bg-slate-50/90 dark:hover:bg-slate-800/40 transition align-top">
+                        <td class="py-3.5 px-4">
+                            <div class="font-mono text-xs font-extrabold text-blue-600 dark:text-blue-400">${j.jobNumber}</div>
+                            <div class="text-xs font-semibold text-slate-700 dark:text-slate-200 mt-0.5">${j.customer}</div>
+                            <div class="mt-1">${getPriorityBadge(j.priority)}</div>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">${j.partName}</div>
+                            <div class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5">Tool: ${j.toolName || "-"}</div>
+                            ${renderSoftFilesChips(j)}
+                        </td>
+                        <td class="py-3.5 px-4 text-center">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-mono text-xs font-extrabold text-slate-800 dark:text-slate-100">${j.qty ?? 1}</span>
+                        </td>
+                        <td class="py-3.5 px-4 text-xs">
+                            <div class="font-semibold text-slate-700 dark:text-slate-200">${j.material || "-"}</div>
+                            <div class="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${j.dimension || "-"} mm</div>
+                        </td>
+                        <td class="py-3.5 px-4">
+                            <button type="button" onclick="switchTab(${st.id})" class="text-xs font-bold text-slate-800 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400 transition text-left">
+                                ${st.name}
+                            </button>
+                            <div class="mt-1">${statusBadge}</div>
+                        </td>
+                        <td class="py-3.5 px-4 text-xs">
+                            <div class="font-bold text-slate-800 dark:text-slate-100">${j.currentLocation || "-"}</div>
+                            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">PIC: ${j.currentPic || "-"}</div>
+                        </td>
+                        <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1.5">
+                                <button type="button" onclick="openEditJobModal('${j.id}')" title="Edit Data ${j.jobNumber}" class="p-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-500 text-amber-600 dark:text-amber-400 hover:text-white border border-amber-200 dark:border-amber-800/70 transition">
+                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button type="button" onclick="openDetailDrawer('${j.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white text-slate-700 dark:text-slate-200 transition inline-flex items-center gap-1">
+                                    <i data-lucide="history" class="w-3.5 h-3.5"></i><span>Traceability</span>
+                                </button>
+                                <button type="button" onclick="requestDeleteJob('${j.id}')" title="Hapus Data ${j.jobNumber}" class="p-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-600 text-rose-600 dark:text-rose-400 hover:text-white border border-rose-200 dark:border-rose-800/70 transition">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function renderStageWorkspace() {
+            if (activeTab < 1 || activeTab > 9) return;
+            const st = STAGES.find(s => s.id === activeTab);
+            if (!st) return;
+            const searchQ = (document.getElementById("stage-search-input")?.value || "").trim().toLowerCase();
+
+            document.getElementById("stage-ws-badge").textContent = `TAHAP ${st.id} DARI 9`;
+            document.getElementById("stage-ws-title").textContent = st.name;
+            document.getElementById("stage-ws-desc").textContent = st.desc;
+            const nextSt = STAGES.find(s => s.id === st.id + 1);
+            document.getElementById("stage-ws-next-hint").textContent = nextSt ? `Berikutnya: ${nextSt.name}` : "Tahap akhir pengiriman ke Assembly";
+            document.getElementById("queue-col-title").textContent = st.queueTitle;
+            document.getElementById("active-col-title").textContent = st.activeTitle;
+            document.getElementById("active-col-sub").textContent = [4, 5, 7, 8].includes(st.id) ? "Dilengkapi Stopwatch Real-Time (Start / Hold / Stop)" : "Item yang sedang aktif diproses pada tahap ini";
+
+            const uploadBtn = document.getElementById("stage-upload-softfile-btn");
+            const specBar = document.getElementById("stage-softfile-spec-bar");
+            if (st.id === 3 || st.id === 6) {
+                uploadBtn.classList.remove("hidden");
+                specBar.classList.remove("hidden");
+                document.getElementById("softfile-spec-title").textContent = `Standar Soft-File Program M${st.id === 3 ? "1" : "2"}:`;
+                document.getElementById("softfile-allowed-badges").innerHTML = (SOFTFILE_FORMATS_BY_STAGE[st.id] || []).map(fmt => `<span class="px-2 py-0.5 rounded font-mono font-extrabold text-[10px] bg-indigo-600 text-white">${fmt}</span>`).join("");
+                document.getElementById("softfile-spec-desc").textContent = "Lampirkan file JPG, PDF, DWG, atau STP sebelum/saat validasi";
+            } else {
+                uploadBtn.classList.add("hidden");
+                specBar.classList.add("hidden");
+            }
+
+            const cncBar = document.getElementById("stage-cnc-bar");
+            if (st.id === 4 || st.id === 7) {
+                cncBar.classList.remove("hidden");
+                document.getElementById("stage-cnc-mini-grid").innerHTML = CNC_MACHINES.map(m => {
+                    const pmInfo = machineMaintenance[m.name];
+                    const isAlert = Boolean(pmInfo && pmInfo.active);
+                    const busyJob = jobs.find(j => (j.currentStage === 4 || j.currentStage === 7) && j.stageState === "IN_PROGRESS" && j.currentLocation === m.name);
+                    const isRunning = Boolean(busyJob || (!isAlert && manualMachineStatus[m.name]?.status === "RUNNING"));
+                    return `<div class="p-2 rounded-xl border text-center ${isAlert ? "bg-rose-50 dark:bg-rose-950/40 border-rose-200" : isRunning ? "bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200" : "bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700"}"><div class="text-[11px] font-extrabold truncate">${m.name}</div><div class="text-[9px] font-mono font-bold mt-0.5 ${isAlert ? "text-rose-600" : isRunning ? "text-emerald-600" : "text-slate-400"}">${isAlert ? pmInfo.mode : isRunning ? "RUNNING" : "IDLE"}</div><div class="grid grid-cols-2 gap-1 mt-1.5"><button type="button" onclick="triggerMachineStatus('${m.name}', 'PREVENTIVE')" class="py-0.5 rounded bg-rose-600 text-white text-[9px] font-bold">PM</button><button type="button" onclick="triggerMachineStatus('${m.name}', 'PERBAIKAN')" class="py-0.5 rounded bg-amber-600 text-white text-[9px] font-bold">Fix</button></div></div>`;
+                }).join("");
+            } else {
+                cncBar.classList.add("hidden");
+            }
+
+            const stageJobs = jobs.filter(j => j.currentStage === st.id && (!searchQ || `${j.jobNumber} ${j.partName} ${j.toolName || ""} ${j.customer} ${j.currentPic}`.toLowerCase().includes(searchQ)));
+            const queueJobs = stageJobs.filter(j => j.stageState === "WAITING").sort((a, b) => (PRIORITY_WEIGHT[b.priority] || 1) - (PRIORITY_WEIGHT[a.priority] || 1));
+            const activeJobs = stageJobs.filter(j => j.stageState === "IN_PROGRESS" || j.stageState === "DELIVERED");
+
+            document.getElementById("queue-col-count").textContent = queueJobs.length;
+            document.getElementById("active-col-count").textContent = activeJobs.length;
+
+            document.getElementById("stage-queue-list").innerHTML = !queueJobs.length
+                ? `<div class="p-6 text-center text-xs text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">Tidak ada antrian masuk pada tahap ini.</div>`
+                : queueJobs.map((j, idx) => `
+                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-mono text-[10px] font-extrabold">#${idx + 1}</span>
+                                    <span class="font-mono text-xs font-extrabold text-blue-600 dark:text-blue-400">${j.jobNumber}</span>
+                                    ${getPriorityBadge(j.priority)}
+                                </div>
+                                <h4 class="text-sm font-extrabold text-slate-900 dark:text-white mt-1">${j.partName}</h4>
+                                <p class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">Tool: ${j.toolName || "-"} &bull; Qty: <span class="font-mono">${j.qty ?? 1}</span></p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400">${j.customer} &bull; ${j.material}</p>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button type="button" onclick="openEditJobModal('${j.id}')" class="p-1.5 rounded-lg text-amber-600 hover:bg-amber-500 hover:text-white transition" title="Edit Data"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                                <button type="button" onclick="openDetailDrawer('${j.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition" title="Detail"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                                <button type="button" onclick="requestDeleteJob('${j.id}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-600 hover:text-white transition" title="Hapus Data"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            </div>
+                        </div>
+                        ${renderSoftFilesChips(j)}
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/70">
+                            <span class="text-[11px] text-slate-500">PIC: <strong class="text-slate-700 dark:text-slate-200">${j.currentPic || "-"}</strong></span>
+                            <div class="flex items-center gap-1.5">
+                                ${(st.id === 3 || st.id === 6) ? `<button type="button" onclick="openSoftFileModal('${j.id}', ${st.id})" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">+ File</button>` : ""}
+                                <button type="button" onclick="openActionModal('${j.id}', 'START')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white transition">${st.startBtnText}</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join("");
+
+            const now = Date.now();
+            document.getElementById("stage-active-list").innerHTML = !activeJobs.length
+                ? `<div class="p-6 text-center text-xs text-slate-400 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl">Belum ada item yang sedang diproses pada tahap ini.</div>`
+                : activeJobs.map(j => {
+                    const hasRealtimeTimer = [4, 5, 7, 8].includes(st.id) && j.stageState === "IN_PROGRESS";
+                    const timing = computeLiveTiming(j, now);
+                    const isDelivered = j.stageState === "DELIVERED" || st.id === 9;
+                    return `
+                        <div class="p-4 rounded-xl bg-blue-50/40 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800/70 space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="font-mono text-xs font-extrabold text-blue-600 dark:text-blue-400">${j.jobNumber}</span>
+                                        ${getPriorityBadge(j.priority)}
+                                        ${timing.isPaused ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">HOLD</span>` : ""}
+                                    </div>
+                                    <h4 class="text-sm font-extrabold text-slate-900 dark:text-white mt-1">${j.partName}</h4>
+                                    <p class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">Tool: ${j.toolName || "-"} &bull; Qty: <span class="font-mono">${j.qty ?? 1}</span></p>
+                                    <p class="text-[11px] text-slate-500">Lokasi: <strong>${j.currentLocation || "-"}</strong> &bull; PIC: <strong>${j.currentPic || "-"}</strong></p>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <button type="button" onclick="openEditJobModal('${j.id}')" class="p-1.5 rounded-lg text-amber-600 hover:bg-amber-500 hover:text-white transition" title="Edit Data"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                                    <button type="button" onclick="openDetailDrawer('${j.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 transition" title="Traceability"><i data-lucide="history" class="w-4 h-4"></i></button>
+                                    <button type="button" onclick="requestDeleteJob('${j.id}')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-600 hover:text-white transition" title="Hapus Data"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                </div>
+                            </div>
+                            ${hasRealtimeTimer ? `
+                                <div class="p-3 rounded-xl bg-slate-900 text-white font-mono space-y-2 border border-slate-800">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div>
+                                            <div class="text-[10px] uppercase text-slate-400">Durasi Jalan Real-Time</div>
+                                            <div class="text-lg font-extrabold ${timing.isPaused ? "text-amber-400" : "text-emerald-400"}">${formatDurationHMS(timing.runMs)}</div>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-[10px] uppercase text-slate-400">Hold</div>
+                                            <div class="text-xs font-bold text-amber-300">${formatDurationHMS(timing.holdMs)}</div>
+                                            <div class="text-[10px] text-slate-400">Start: ${timing.startClock}</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2 pt-1.5 border-t border-slate-800">
+                                        <button type="button" onclick="toggleJobTimerPause('${j.id}')" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold ${timing.isPaused ? "bg-emerald-600 text-white" : "bg-amber-500 text-slate-950"} transition">${timing.isPaused ? "Resume / Lanjut" : "Hold / Jeda"}</button>
+                                        <button type="button" onclick="openActionModal('${j.id}', 'COMPLETE')" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-bold bg-blue-600 text-white transition">${st.completeBtnText}</button>
+                                    </div>
+                                </div>
+                            ` : `
+                                <div class="flex items-center justify-between gap-2 pt-2 border-t border-blue-200/60 dark:border-blue-800/50">
+                                    <span class="text-[11px] font-semibold ${isDelivered ? "text-emerald-600" : "text-blue-600"}">${isDelivered ? "Sudah Terkirim ke Assembly" : "Sedang Berjalan"}</span>
+                                    ${!isDelivered ? `<button type="button" onclick="openActionModal('${j.id}', 'COMPLETE')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">${st.completeBtnText}</button>` : ""}
+                                </div>
+                            `}
+                        </div>
+                    `;
+                }).join("");
+        }
+
+        function requestDeleteJob(jobId) {
+            const job = jobs.find(j => j.id === jobId);
+            if (!job) return;
+            pendingDeleteJobId = jobId;
+            document.getElementById("del-job-label").textContent = `${job.jobNumber} (${job.partName})`;
+            const modal = document.getElementById("delete-confirm-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function confirmDeleteJob() {
+            if (!pendingDeleteJobId) return;
+            const job = jobs.find(j => j.id === pendingDeleteJobId);
+            jobs = jobs.filter(j => j.id !== pendingDeleteJobId);
+            if (activeDetailJobId === pendingDeleteJobId) closeModal("detail-drawer");
+            pendingDeleteJobId = null;
+            saveJobs();
+            closeModal("delete-confirm-modal");
+            renderAll();
+            showToast(job ? `Data ${job.jobNumber} berhasil dihapus.` : "Data berhasil dihapus.");
+        }
+
+        function toggleJobTimerPause(jobId) {
+            const job = jobs.find(j => j.id === jobId);
+            if (!job) return;
+            const now = Date.now();
+            const clockNow = getTimeOnlyIndo(now);
+            const isPaused = Boolean(job.isTimerPaused || job.holdFlag !== "Normal");
+            if (!isPaused) {
+                job.accumulatedRunMs = (job.accumulatedRunMs || 0) + Math.max(0, now - (job.lastResumedAt || job.processStartedAt || now));
+                job.isTimerPaused = true;
+                job.holdFlag = "Hold Mesin";
+                job.lastHoldStartedAt = now;
+                job.history.push({ stageId: job.currentStage, stageName: STAGES.find(s => s.id === job.currentStage)?.name || "", action: `HOLD Timer @ ${clockNow}`, timestamp: getTimestampIndo(new Date(now)), pic: job.currentPic, machine: job.currentLocation, note: `Dijeda pada ${clockNow} WIB` });
+            } else {
+                if (job.lastHoldStartedAt) job.accumulatedHoldMs = (job.accumulatedHoldMs || 0) + Math.max(0, now - job.lastHoldStartedAt);
+                job.isTimerPaused = false;
+                job.holdFlag = "Normal";
+                job.lastHoldStartedAt = null;
+                job.lastResumedAt = now;
+                job.history.push({ stageId: job.currentStage, stageName: STAGES.find(s => s.id === job.currentStage)?.name || "", action: `RESUME Timer @ ${clockNow}`, timestamp: getTimestampIndo(new Date(now)), pic: job.currentPic, machine: job.currentLocation, note: `Dilanjutkan pada ${clockNow} WIB` });
+            }
+            saveJobs();
+            renderAll();
+        }
+
+        function openNewJobModal() {
+            document.getElementById("nj-job-number").value = "";
+            document.getElementById("nj-customer").value = "";
+            document.getElementById("nj-part-name").value = "";
+            document.getElementById("nj-tool-name").value = "";
+            document.getElementById("nj-qty").value = "1";
+            document.getElementById("nj-material").value = "";
+            document.getElementById("nj-dimension").value = "1200 x 850 x 380";
+            document.getElementById("nj-priority").value = "Normal";
+            document.getElementById("nj-pic").value = "";
+            document.getElementById("nj-note").value = "";
+            const modal = document.getElementById("new-job-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function handleNewJobSubmit(e) {
+            e.preventDefault();
+            const now = new Date();
+            const jobNumber = document.getElementById("nj-job-number").value.trim();
+            const toolName = document.getElementById("nj-tool-name").value.trim() || "-";
+            const qty = Math.max(1, parseInt(document.getElementById("nj-qty").value, 10) || 1);
+            const pic = document.getElementById("nj-pic").value.trim();
+            const note = document.getElementById("nj-note").value.trim();
+            jobs.unshift({
+                id: `job-${Date.now()}`,
+                jobNumber,
+                customer: document.getElementById("nj-customer").value.trim(),
+                partName: document.getElementById("nj-part-name").value.trim(),
+                toolName,
+                qty,
+                material: document.getElementById("nj-material").value.trim(),
+                dimension: document.getElementById("nj-dimension").value.trim(),
+                priority: document.getElementById("nj-priority").value,
+                currentStage: 1,
+                stageState: "WAITING",
+                currentLocation: "Receiving Area",
+                currentPic: pic,
+                drawingNumber: "-",
+                holdFlag: "Normal",
+                processStartedAt: null, lastResumedAt: null, lastHoldStartedAt: null, lastStoppedAt: null,
+                accumulatedRunMs: 0, accumulatedHoldMs: 0, isTimerPaused: false,
+                softFiles: [],
+                history: [{ stageId: 1, stageName: STAGES[0].name, action: `Input Material Blocking (Qty: ${qty}) ke Antrian`, timestamp: getTimestampIndo(now), pic, machine: "Receiving Area", note: note || `Tool: ${toolName}` }]
+            });
+            saveJobs();
+            closeModal("new-job-modal");
+            switchTab(1);
+            showToast(`Material Blocking ${jobNumber} (Qty: ${qty}) masuk ke Antrian Tahap 1.`);
+        }
+
+        function openEditJobModal(jobId) {
+            const job = jobs.find(j => j.id === jobId);
+            if (!job) return;
+            document.getElementById("ej-job-id").value = job.id;
+            document.getElementById("ej-job-number").value = job.jobNumber || "";
+            document.getElementById("ej-customer").value = job.customer || "";
+            document.getElementById("ej-part-name").value = job.partName || "";
+            document.getElementById("ej-tool-name").value = job.toolName || "";
+            document.getElementById("ej-qty").value = String(job.qty ?? 1);
+            document.getElementById("ej-material").value = job.material || "";
+            document.getElementById("ej-dimension").value = job.dimension || "";
+            document.getElementById("ej-priority").value = job.priority || "Normal";
+            document.getElementById("ej-pic").value = job.currentPic || "";
+            document.getElementById("ej-note").value = "";
+            const modal = document.getElementById("edit-job-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function handleEditJobSubmit(e) {
+            e.preventDefault();
+            const jobId = document.getElementById("ej-job-id").value;
+            const job = jobs.find(j => j.id === jobId);
+            if (!job) return;
+
+            const now = new Date();
+            const clockNow = getTimeOnlyIndo(now.getTime());
+            const nextJobNumber = document.getElementById("ej-job-number").value.trim();
+            const nextCustomer = document.getElementById("ej-customer").value.trim();
+            const nextPartName = document.getElementById("ej-part-name").value.trim();
+            const nextToolName = document.getElementById("ej-tool-name").value.trim() || "-";
+            const nextQty = Math.max(1, parseInt(document.getElementById("ej-qty").value, 10) || 1);
+            const nextMaterial = document.getElementById("ej-material").value.trim();
+            const nextDimension = document.getElementById("ej-dimension").value.trim();
+            const nextPriority = document.getElementById("ej-priority").value;
+            const nextPic = document.getElementById("ej-pic").value.trim();
+            const note = document.getElementById("ej-note").value.trim();
+
+            job.jobNumber = nextJobNumber;
+            job.customer = nextCustomer;
+            job.partName = nextPartName;
+            job.toolName = nextToolName;
+            job.qty = nextQty;
+            job.material = nextMaterial;
+            job.dimension = nextDimension;
+            job.priority = nextPriority;
+            job.currentPic = nextPic;
+
+            job.history.push({
+                stageId: job.currentStage,
+                stageName: STAGES.find(s => s.id === job.currentStage)?.name || "",
+                action: `Edit Data Job / Qty (${nextQty}) @ ${clockNow}`,
+                timestamp: getTimestampIndo(now),
+                pic: nextPic,
+                machine: job.currentLocation,
+                note: note || `Tool: ${nextToolName}, Qty: ${nextQty}, Material: ${nextMaterial}`
+            });
+
+            saveJobs();
+            closeModal("edit-job-modal");
+            renderAll();
+            showToast(`Data ${nextJobNumber} berhasil diperbarui.`);
+        }
+
+        function handleNewJobSubmit(e) {
+            e.preventDefault();
+            const now = new Date();
+            const jobNumber = document.getElementById("nj-job-number").value.trim();
+            const toolName = document.getElementById("nj-tool-name").value.trim() || "-";
+            const pic = document.getElementById("nj-pic").value.trim();
+            const note = document.getElementById("nj-note").value.trim();
+            jobs.unshift({
+                id: `job-${Date.now()}`,
+                jobNumber,
+                customer: document.getElementById("nj-customer").value.trim(),
+                partName: document.getElementById("nj-part-name").value.trim(),
+                toolName,
+                material: document.getElementById("nj-material").value.trim(),
+                dimension: document.getElementById("nj-dimension").value.trim(),
+                priority: document.getElementById("nj-priority").value,
+                currentStage: 1,
+                stageState: "WAITING",
+                currentLocation: "Receiving Area",
+                currentPic: pic,
+                drawingNumber: "-",
+                holdFlag: "Normal",
+                processStartedAt: null, lastResumedAt: null, lastHoldStartedAt: null, lastStoppedAt: null,
+                accumulatedRunMs: 0, accumulatedHoldMs: 0, isTimerPaused: false,
+                softFiles: [],
+                history: [{ stageId: 1, stageName: STAGES[0].name, action: "Input Material Blocking ke Antrian", timestamp: getTimestampIndo(now), pic, machine: "Receiving Area", note: note || `Tool: ${toolName}` }]
+            });
+            saveJobs();
+            closeModal("new-job-modal");
+            switchTab(1);
+            showToast(`Material Blocking ${jobNumber} masuk ke Antrian Tahap 1.`);
+        }
+
+        function openActionModal(jobId, mode) {
+            const job = jobs.find(j => j.id === jobId);
+            if (!job) return;
+            const st = STAGES.find(s => s.id === job.currentStage) || STAGES[0];
+            const nextSt = STAGES.find(s => s.id === job.currentStage + 1);
+            document.getElementById("act-job-id").value = job.id;
+            document.getElementById("act-mode").value = mode;
+            document.getElementById("act-job-number").textContent = job.jobNumber;
+            document.getElementById("act-part-name").textContent = `— ${job.partName}`;
+            document.getElementById("act-priority").value = job.priority || "Normal";
+            document.getElementById("act-note").value = "";
+            const dyn = document.getElementById("act-dynamic-fields");
+            if (mode === "START") {
+                document.getElementById("act-title").textContent = `${st.startBtnText} (${st.short})`;
+                document.getElementById("act-from-state").textContent = "ANTRIAN";
+                document.getElementById("act-to-state").textContent = "SEDANG DIPROSES";
+                document.getElementById("act-submit-label").textContent = st.startBtnText;
+                if (st.id === 4 || st.id === 7) {
+                    const available = CNC_MACHINES.filter(m => !(machineMaintenance[m.name]?.active) && !jobs.some(o => o.id !== job.id && (o.currentStage === 4 || o.currentStage === 7) && o.stageState === "IN_PROGRESS" && o.currentLocation === m.name));
+                    dyn.innerHTML = `<div><label class="block text-xs font-semibold mb-1">Pilih Unit Mesin CNC *</label><select id="act-machine" required class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl font-bold">${available.length ? available.map(m => `<option value="${m.name}">${m.name} (${m.type})</option>`).join("") : `<option value="">Tidak ada mesin tersedia</option>`}</select></div><div><label class="block text-xs font-semibold mb-1">Operator CNC *</label><input type="text" id="act-pic" required value="${job.currentPic || ""}" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl" /></div>`;
+                } else {
+                    dyn.innerHTML = `<div><label class="block text-xs font-semibold mb-1">Lokasi / Area Kerja</label><input type="text" id="act-location" value="${job.currentLocation || st.short}" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl" /></div><div><label class="block text-xs font-semibold mb-1">PIC / Pelaksana *</label><input type="text" id="act-pic" required value="${job.currentPic || ""}" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl" /></div>`;
+                }
+            } else {
+                document.getElementById("act-title").textContent = st.completeBtnText;
+                document.getElementById("act-from-state").textContent = st.short.toUpperCase();
+                document.getElementById("act-to-state").textContent = nextSt ? `ANTRIAN ${nextSt.short.toUpperCase()}` : "SELESAI";
+                document.getElementById("act-submit-label").textContent = st.completeBtnText;
+                dyn.innerHTML = `<div><label class="block text-xs font-semibold mb-1">PIC Konfirmasi Selesai *</label><input type="text" id="act-pic" required value="${job.currentPic || ""}" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl" /></div>`;
+            }
+            const modal = document.getElementById("action-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function handleActionSubmit(e) {
+            e.preventDefault();
+            const job = jobs.find(j => j.id === document.getElementById("act-job-id").value);
+            if (!job) return;
+            const mode = document.getElementById("act-mode").value;
+            const nowMs = Date.now();
+            const clockNow = getTimeOnlyIndo(nowMs);
+            const st = STAGES.find(s => s.id === job.currentStage) || STAGES[0];
+            job.priority = document.getElementById("act-priority").value;
+            job.currentPic = (document.getElementById("act-pic")?.value || job.currentPic || "").trim();
+            const note = document.getElementById("act-note").value.trim();
+
+            if (mode === "START") {
+                if (st.id === 4 || st.id === 7) {
+                    const mv = document.getElementById("act-machine")?.value;
+                    if (!mv) return showToast("Pilih unit mesin CNC yang tersedia.");
+                    job.currentLocation = mv;
+                } else {
+                    job.currentLocation = (document.getElementById("act-location")?.value || st.short).trim();
+                }
+                job.stageState = "IN_PROGRESS";
+                job.holdFlag = "Normal";
+                job.isTimerPaused = false;
+                job.processStartedAt = nowMs;
+                job.lastResumedAt = nowMs;
+                job.accumulatedRunMs = 0;
+                job.accumulatedHoldMs = 0;
+                job.history.push({ stageId: st.id, stageName: st.name, action: `${st.startBtnText} @ ${clockNow}`, timestamp: getTimestampIndo(new Date(nowMs)), pic: job.currentPic, machine: job.currentLocation, note: note || `Mulai ${clockNow} WIB` });
+            } else {
+                const timing = computeLiveTiming(job, nowMs);
+                job.history.push({ stageId: st.id, stageName: st.name, action: `${st.completeBtnText} @ ${clockNow} (Durasi: ${formatDurationHMS(timing.runMs)})`, timestamp: getTimestampIndo(new Date(nowMs)), pic: job.currentPic, machine: job.currentLocation, note: note || `Selesai ${clockNow} WIB` });
+                const nextId = job.currentStage + 1;
+                if (nextId <= 9) {
+                    job.currentStage = nextId;
+                    job.stageState = nextId === 9 ? "DELIVERED" : "WAITING";
+                    job.currentLocation = nextId === 9 ? "Dept. Assembly" : STAGES[nextId - 1].short;
+                } else {
+                    job.stageState = "DELIVERED";
+                }
+                job.processStartedAt = null;
+                job.isTimerPaused = false;
+                job.holdFlag = "Normal";
+            }
+            saveJobs();
+            closeModal("action-modal");
+            renderAll();
+        }
+
+        function openSoftFileModal(prefillJobId = null, prefillStageId = 3) {
+            const selectEl = document.getElementById("sf-job-select");
+            selectEl.innerHTML = jobs.map(j => `<option value="${j.id}">${j.jobNumber} — ${j.partName}</option>`).join("");
+            if (prefillJobId) selectEl.value = prefillJobId;
+            document.getElementById("sf-stage-select").value = String(prefillStageId === 6 ? 6 : 3);
+            updateSoftFileFormatOptions();
+            pendingLocalFileDataUrl = null;
+            pendingLocalFileMime = null;
+            document.getElementById("sf-file-input").value = "";
+            document.getElementById("sf-file-name").value = "";
+            document.getElementById("sf-revision").value = "Rev 1";
+            document.getElementById("sf-file-size").value = "";
+            document.getElementById("sf-uploaded-by").value = "";
+            document.getElementById("sf-notes").value = "";
+            const modal = document.getElementById("softfile-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function updateSoftFileFormatOptions() {
+            const stId = Number(document.getElementById("sf-stage-select").value) || 3;
+            const allowed = SOFTFILE_FORMATS_BY_STAGE[stId] || ["JPG", "PDF", "DWG", "STP"];
+            document.getElementById("sf-format").innerHTML = allowed.map(f => `<option value="${f}">${f}</option>`).join("");
+            document.getElementById("sf-allowed-hint").textContent = allowed.join(", ");
+        }
+
+        function handleLocalFilePicked(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const ext = (file.name.split(".").pop() || "").toUpperCase();
+            const fmtSelect = document.getElementById("sf-format");
+            fmtSelect.value = ext === "JPEG" ? "JPG" : ext === "STEP" ? "STP" : ["JPG", "PDF", "DWG", "STP"].includes(ext) ? ext : fmtSelect.value;
+            document.getElementById("sf-file-name").value = file.name;
+            const kb = file.size / 1024;
+            document.getElementById("sf-file-size").value = kb > 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(kb))} KB`;
+            pendingLocalFileMime = file.type || "";
+            const reader = new FileReader();
+            reader.onload = () => { pendingLocalFileDataUrl = reader.result; document.getElementById("sf-file-status").textContent = `File "${file.name}" siap untuk preview.`; };
+            reader.readAsDataURL(file);
+        }
+
+        function handleSoftFileSubmit(e) {
+            e.preventDefault();
+            const job = jobs.find(j => j.id === document.getElementById("sf-job-select").value);
+            if (!job) return;
+            const stageId = Number(document.getElementById("sf-stage-select").value) || 3;
+            const format = document.getElementById("sf-format").value;
+            const fileName = document.getElementById("sf-file-name").value.trim();
+            const revision = document.getElementById("sf-revision").value.trim() || "Rev 1";
+            const uploadedBy = document.getElementById("sf-uploaded-by").value.trim();
+            const notes = document.getElementById("sf-notes").value.trim();
+            if (!Array.isArray(job.softFiles)) job.softFiles = [];
+            job.softFiles.unshift({ id: `sf-${Date.now()}`, stageId, format, fileName, revision, fileSize: document.getElementById("sf-file-size").value.trim() || "—", uploadedBy, uploadedAt: getTimestampIndo(new Date()), notes, dataUrl: pendingLocalFileDataUrl, mimeType: pendingLocalFileMime });
+            job.drawingNumber = fileName;
+            job.history.push({ stageId, stageName: STAGES.find(s => s.id === stageId)?.name || "", action: `Upload Soft-File ${format}: ${fileName}`, timestamp: getTimestampIndo(new Date()), pic: uploadedBy, machine: "CAM Room", note: notes || format });
+            saveJobs();
+            closeModal("softfile-modal");
+            renderAll();
+            showToast(`Soft-file ${fileName} berhasil ditambahkan.`);
+        }
+
+        function openFilePreview(jobId, softFileId) {
+            const job = jobs.find(j => j.id === jobId);
+            const sf = job?.softFiles?.find(f => f.id === softFileId);
+            if (!job || !sf) return;
+            document.getElementById("prev-format-badge").textContent = sf.format;
+            document.getElementById("prev-file-name").textContent = sf.fileName;
+            document.getElementById("prev-meta").textContent = `${job.jobNumber} • ${sf.revision} • ${sf.fileSize} • Oleh ${sf.uploadedBy}`;
+            const dl = document.getElementById("prev-download-link");
+            if (sf.dataUrl) { dl.href = sf.dataUrl; dl.download = sf.fileName; dl.classList.remove("hidden"); } else { dl.classList.add("hidden"); }
+            const body = document.getElementById("prev-body");
+            body.innerHTML = (sf.format === "JPG" && sf.dataUrl)
+                ? `<div class="flex justify-center p-3 rounded-xl border border-slate-200 dark:border-slate-800"><img src="${sf.dataUrl}" class="max-h-[58vh] rounded-lg object-contain" /></div>`
+                : `<div class="p-5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-2"><div><strong>Nama File:</strong> <span class="font-mono">${sf.fileName}</span></div><div><strong>Format:</strong> ${sf.format} • <strong>Revisi:</strong> ${sf.revision}</div><div><strong>Catatan:</strong> ${sf.notes || "Tidak ada catatan tambahan."}</div></div>`;
+            const modal = document.getElementById("preview-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function openDetailDrawer(jobId) {
+            activeDetailJobId = jobId;
+            renderDetailDrawerContent(jobId);
+            const drawer = document.getElementById("detail-drawer");
+            drawer.classList.remove("hidden");
+            drawer.classList.add("flex");
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function renderDetailDrawerContent(jobId) {
+            const job = jobs.find(j => j.id === jobId);
+            if (!job) return;
+            const st = STAGES.find(s => s.id === job.currentStage) || STAGES[0];
+            document.getElementById("det-job-number").textContent = job.jobNumber;
+            document.getElementById("det-priority-badge").innerHTML = getPriorityBadge(job.priority);
+            document.getElementById("det-part-name").textContent = job.partName;
+            document.getElementById("det-customer").textContent = job.customer;
+            document.getElementById("det-material").textContent = job.material;
+            document.getElementById("det-dimension").textContent = `Qty: ${job.qty ?? 1} • ${job.dimension} mm`;
+            document.getElementById("det-tool-name").textContent = job.toolName || "-";
+            document.getElementById("det-stage").textContent = st.name;
+            document.getElementById("det-location").textContent = job.currentLocation || "-";
+            document.getElementById("det-pic").textContent = job.currentPic || "-";
+            document.getElementById("det-pic-input").value = job.currentPic || "";
+            document.getElementById("det-drawing").textContent = job.drawingNumber || "-";
+            document.getElementById("det-hold-select").value = job.holdFlag || "Normal";
+            document.getElementById("det-softfiles-list").innerHTML = (job.softFiles || []).length ? job.softFiles.map(sf => `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 text-xs"><div class="min-w-0"><div class="font-mono font-bold truncate">${sf.fileName}</div><div class="text-[11px] text-slate-500">${sf.format} • ${sf.revision}</div></div><button type="button" onclick="openFilePreview('${job.id}', '${sf.id}')" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-[11px]">Preview</button></div>`).join("") : `<div class="text-xs text-slate-400">Belum ada soft-file drawing terlampir.</div>`;
+            const hist = Array.isArray(job.history) ? [...job.history].reverse() : [];
+            document.getElementById("det-history-list").innerHTML = hist.map(h => `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 text-xs space-y-1"><div class="flex items-center justify-between gap-2"><span class="font-bold">${h.action}</span><span class="font-mono text-[10px] text-slate-400">${h.timestamp}</span></div><div class="text-[11px] text-slate-500">${h.stageName || ""} • PIC: ${h.pic || "-"}</div>${h.note ? `<div class="text-[11px] italic">"${h.note}"</div>` : ""}</div>`).join("");
+        }
+
+        function updatePicManual() {
+            const job = jobs.find(j => j.id === activeDetailJobId);
+            if (!job) return;
+            const newPic = (document.getElementById("det-pic-input")?.value || "").trim();
+            if (!newPic) return showToast("Nama PIC tidak boleh kosong.");
+            const oldPic = job.currentPic || "-";
+            job.currentPic = newPic;
+            job.history.push({ stageId: job.currentStage, stageName: STAGES.find(s => s.id === job.currentStage)?.name || "", action: `Update PIC Manual @ ${getTimeOnlyIndo(Date.now())}`, timestamp: getTimestampIndo(new Date()), pic: newPic, machine: job.currentLocation, note: `PIC diubah dari "${oldPic}" ke "${newPic}"` });
+            saveJobs();
+            renderAll();
+            showToast(`PIC ${job.jobNumber} diperbarui menjadi ${newPic}.`);
+        }
+
+        function updateHoldStatus() {
+            const job = jobs.find(j => j.id === activeDetailJobId);
+            if (!job) return;
+            const val = document.getElementById("det-hold-select").value;
+            job.holdFlag = val;
+            job.isTimerPaused = val !== "Normal";
+            job.history.push({ stageId: job.currentStage, stageName: STAGES.find(s => s.id === job.currentStage)?.name || "", action: `Status Kendala: ${val}`, timestamp: getTimestampIndo(new Date()), pic: job.currentPic, machine: job.currentLocation, note: `Status kendala: ${val}` });
+            saveJobs();
+            renderAll();
+            showToast(`Status kendala ${job.jobNumber}: ${val}.`);
+        }
+
+        function closeModal(modalId) {
+            const el = document.getElementById(modalId);
+            if (!el) return;
+            el.classList.add("hidden");
+            el.classList.remove("flex");
+            if (modalId === "detail-drawer") activeDetailJobId = null;
+        }
+
+        function showToast(message) {
+            const container = document.getElementById("toast-container");
+            if (!container) return;
+            const toast = document.createElement("div");
+            toast.className = "pointer-events-auto px-4 py-3 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl border border-slate-700";
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+
+        function exportToCSV() {
+            const headers = ["Job Number", "Customer", "Part Name", "Tool Name", "Qty", "Material", "Dimension", "Priority", "Stage", "State", "Location", "PIC", "Drawing"];
+            const rows = jobs.map(j => [j.jobNumber, j.customer, j.partName, j.toolName || "-", j.qty ?? 1, j.material, j.dimension, j.priority, STAGES.find(s => s.id === j.currentStage)?.name || j.currentStage, j.stageState, j.currentLocation, j.currentPic, j.drawingNumber].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+            const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `dies-machining-tracker-${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Data berhasil di-export ke CSV.");
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle("dark");
+            localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+            document.getElementById("theme-icon").setAttribute("data-lucide", isDark ? "sun" : "moon");
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function updateClock() {
+            const el = document.getElementById("live-clock-header");
+            if (el) el.textContent = `${getTimeOnlyIndo(Date.now())} WIB`;
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            const savedTheme = localStorage.getItem(THEME_KEY);
+            if (savedTheme === "dark") document.documentElement.classList.add("dark");
+            const logoImg = document.getElementById("brand-logo-img");
+            if (logoImg) {
+                logoImg.addEventListener("load", () => { document.getElementById("brand-logo-svg")?.classList.add("hidden"); logoImg.classList.remove("hidden"); });
+                logoImg.addEventListener("error", () => { logoImg.classList.add("hidden"); document.getElementById("brand-logo-svg")?.classList.remove("hidden"); });
+            }
+            loadState();
+            updateClock();
+            renderAll();
+            setInterval(() => {
+                updateClock();
+                if (activeTab >= 1 && activeTab <= 9 && [4, 5, 7, 8].includes(activeTab)) {
+                    renderStageWorkspace();
+                    if (window.lucide) lucide.createIcons();
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
