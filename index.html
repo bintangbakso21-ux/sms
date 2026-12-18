@@ -396,7 +396,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Tool Name *</label>
-                        <input type="text" id="nj-tool-name" required placeholder="Bullnose D32 / Face Mill D50" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                        <input type="text" id="nj-tool-name" required placeholder="Op10 Draw / Op30 Trim" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
                     </div>
                 </div>
 
@@ -427,7 +427,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">PIC Penerima *</label>
-                        <input type="text" id="nj-pic" required placeholder="Budi Santoso" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                        <input type="text" id="nj-pic" required placeholder="Yogi Wahyu N" class="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
                     </div>
                 </div>
 
@@ -899,7 +899,7 @@
             return [
                 {
                     id: "job-001", jobNumber: "WO-2026-001", customer: "Toyota / Line A", partName: "Front Fender LH Draw Die",
-                    toolName: "Bullnose D32", qty: 1, material: "FC300 + SKD11 Insert", dimension: "1650 x 1100 x 450", priority: "Urgent",
+                    toolName: "OP 10 Draw", qty: 1, material: "FC300 + SKD11 Insert", dimension: "1650 x 1100 x 450", priority: "Urgent",
                     currentStage: 4, stageState: "IN_PROGRESS", currentLocation: "Makino 1", currentPic: "Agus Wijaya",
                     drawingNumber: "DWG-TYT-001-M1", holdFlag: "Normal", processStartedAt: now - 5400000, lastResumedAt: now - 5400000,
                     lastHoldStartedAt: null, lastStoppedAt: null, accumulatedRunMs: 0, accumulatedHoldMs: 0, isTimerPaused: false,
@@ -907,13 +907,13 @@
                         { id: "sf-101", stageId: 3, format: "PDF", fileName: "TYT_FENDER_LH_M1_R2.pdf", revision: "Rev 2", fileSize: "5.8 MB", uploadedBy: "Rizky Pratama", uploadedAt: "15 Des 2026, 08:15:00", notes: "Datum A & B terverifikasi" }
                     ],
                     history: [
-                        { stageId: 1, stageName: STAGES[0].name, action: "Selesai Cek Material Blocking", timestamp: "14 Des 2026, 09:00:00", pic: "Budi Santoso", machine: "Incoming QC", note: "Material FC300 bebas retak" },
+                        { stageId: 1, stageName: STAGES[0].name, action: "Selesai Cek Material Blocking", timestamp: "14 Des 2026, 09:00:00", pic: "Yogi Wahyu N", machine: "Incoming QC", note: "Material FC300 bebas retak" },
                         { stageId: 4, stageName: STAGES[3].name, action: "Start Machining 1", timestamp: getTimestampIndo(new Date(now - 5400000)), pic: "Agus Wijaya", machine: "Makino 1", note: "Cutter D32 bullnose" }
                     ]
                 },
                 {
                     id: "job-002", jobNumber: "WO-2026-002", customer: "Honda / Line C", partName: "Rear Quarter Inner Trim Die",
-                    toolName: "Face Mill D50", qty: 2, material: "S45C Block", dimension: "1420 x 920 x 390", priority: "High",
+                    toolName: "Op 20 Rest", qty: 2, material: "S45C Block", dimension: "1420 x 920 x 390", priority: "High",
                     currentStage: 4, stageState: "WAITING", currentLocation: "Machining 1 Queue", currentPic: "Rizky Pratama",
                     drawingNumber: "DWG-HND-002-M1", holdFlag: "Normal", processStartedAt: null, lastResumedAt: null,
                     lastHoldStartedAt: null, lastStoppedAt: null, accumulatedRunMs: 0, accumulatedHoldMs: 0, isTimerPaused: false,
@@ -926,7 +926,7 @@
                 },
                 {
                     id: "job-003", jobNumber: "WO-2026-003", customer: "Suzuki / Line B", partName: "Roof Bow Reinforcement Die",
-                    toolName: "Hand Grinder / Pin", qty: 1, material: "FC300 Block", dimension: "1280 x 780 x 360", priority: "Normal",
+                    toolName: "Op 10 Draw", qty: 1, material: "FC300 Block", dimension: "1280 x 780 x 360", priority: "Normal",
                     currentStage: 5, stageState: "IN_PROGRESS", currentLocation: "Sub Assy Area 1", currentPic: "Hendra Kusuma",
                     drawingNumber: "DWG-SZK-003-SA1", holdFlag: "Normal", processStartedAt: now - 2700000, lastResumedAt: now - 2700000,
                     lastHoldStartedAt: null, lastStoppedAt: null, accumulatedRunMs: 0, accumulatedHoldMs: 0, isTimerPaused: false,
@@ -937,7 +937,7 @@
                 },
                 {
                     id: "job-004", jobNumber: "WO-2026-004", customer: "Daihatsu / Line A", partName: "Hood Outer Panel Forming Die",
-                    toolName: "Ballnose R6", qty: 1, material: "FC300 + SKD11", dimension: "1780 x 1240 x 480", priority: "High",
+                    toolName: "Op 10 Draw", qty: 1, material: "FC300 + SKD11", dimension: "1780 x 1240 x 480", priority: "High",
                     currentStage: 7, stageState: "IN_PROGRESS", currentLocation: "Hartford Besar", currentPic: "Eko Prasetyo",
                     drawingNumber: "DWG-DHI-004-M2", holdFlag: "Normal", processStartedAt: now - 3900000, lastResumedAt: now - 3900000,
                     lastHoldStartedAt: null, lastStoppedAt: null, accumulatedRunMs: 0, accumulatedHoldMs: 0, isTimerPaused: false,
@@ -950,18 +950,18 @@
                 },
                 {
                     id: "job-005", jobNumber: "WO-2026-005", customer: "Mitsubishi / Line B", partName: "Side Sill Inner Stamping Die",
-                    toolName: "Endmill D16", qty: 2, material: "FC300 Block", dimension: "1920 x 860 x 410", priority: "Normal",
-                    currentStage: 1, stageState: "WAITING", currentLocation: "Receiving Area", currentPic: "Budi Santoso",
+                    toolName: "Op10 Draw", qty: 2, material: "FC300 Block", dimension: "1920 x 860 x 410", priority: "Normal",
+                    currentStage: 1, stageState: "WAITING", currentLocation: "Receiving Area", currentPic: "Yogi Wahyu N",
                     drawingNumber: "DWG-MTB-005-BLK", holdFlag: "Normal", processStartedAt: null, lastResumedAt: null,
                     lastHoldStartedAt: null, lastStoppedAt: null, accumulatedRunMs: 0, accumulatedHoldMs: 0, isTimerPaused: false,
                     softFiles: [],
                     history: [
-                        { stageId: 1, stageName: STAGES[0].name, action: "Masuk Antrian Penerimaan Material Blocking", timestamp: "16 Des 2026, 09:15:00", pic: "Budi Santoso", machine: "Receiving Area", note: "Blocking baru tiba dari supplier" }
+                        { stageId: 1, stageName: STAGES[0].name, action: "Masuk Antrian Penerimaan Material Blocking", timestamp: "16 Des 2026, 09:15:00", pic: "Yogi Wahyu N", machine: "Receiving Area", note: "Blocking baru tiba dari supplier" }
                     ]
                 },
                 {
                     id: "job-008", jobNumber: "WO-2026-008", customer: "Suzuki / Line B", partName: "Floor Pan Cross Member Die",
-                    toolName: "CMM Probe", qty: 1, material: "FC300 Block", dimension: "1490 x 980 x 400", priority: "Normal",
+                    toolName: "Op10 Dra", qty: 1, material: "FC300 Block", dimension: "1490 x 980 x 400", priority: "Normal",
                     currentStage: 9, stageState: "DELIVERED", currentLocation: "Dept. Assembly", currentPic: "Wahyu Hidayat",
                     drawingNumber: "DWG-SZK-008-FIN", holdFlag: "Normal", processStartedAt: null, lastResumedAt: null,
                     lastHoldStartedAt: null, lastStoppedAt: null, accumulatedRunMs: 0, accumulatedHoldMs: 0, isTimerPaused: false,
