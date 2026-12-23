@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Website</title>
+  <script src="https://netlify.com"></script>
+</head>
+<body style="font-family: sans-serif; text-align: center; margin-top: 100px;">
+  <h2>Silakan Login untuk Masuk</h2>
+  <button onclick="netlifyIdentity.open()" style="padding: 10px 20px; font-size: 16px; cursor: pointer;">
+    Login / Daftar
+  </button>
+
+  <script>
+    netlifyIdentity.on("login", () => {
+      window.location.href = "/";
+    });
+  </script>
+</body>
+</html>
