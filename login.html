@@ -2,18 +2,31 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login Website</title>
-  <script src="https://netlify.com"></script>
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
-<body style="font-family: sans-serif; text-align: center; margin-top: 100px;">
-  <h2>Silakan Login untuk Masuk</h2>
-  <button onclick="netlifyIdentity.open()" style="padding: 10px 20px; font-size: 16px; cursor: pointer;">
-    Login / Daftar
-  </button>
+<body style="font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0;">
+  <div style="text-align: center;">
+    <h2>Area Terbatas</h2>
+    <p>Silakan login terlebih dahulu untuk membuka website.</p>
+    <button onclick="netlifyIdentity.open()" style="padding: 12px 24px; font-size: 16px; cursor: pointer;">
+      Masuk / Login
+    </button>
+  </div>
 
   <script>
+    netlifyIdentity.on("init", (user) => {
+      if (user) {
+        window.location.replace("/");
+      } else {
+        netlifyIdentity.open();
+      }
+    });
+
     netlifyIdentity.on("login", () => {
-      window.location.href = "/";
+      netlifyIdentity.close();
+      window.location.replace("/");
     });
   </script>
 </body>
